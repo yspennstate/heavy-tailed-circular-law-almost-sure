@@ -1,0 +1,1160 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Almost sure heavy-tailed circular law with atoms]{Almost sure convergence of the eigenvalue distribution of
+heavy-tailed random matrices without a density assumption}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60B20, 15B52, 60F15}
+\keywords{heavy-tailed random matrices, non-Hermitian random matrices, least singular value, logarithmic potential,
+almost sure convergence}
+
+\begin{abstract}
+Let $X_n$ be an $n\times n$ matrix with independent entries distributed as a complex random variable $\xi$ with
+$t^\alpha\Pp(|\xi|\ge t)\to1$, $0<\alpha<2$, and an angular limit. Bordenave and Chafa\"i stated, following
+Bordenave, Caputo and Chafa\"i, that the eigenvalue distribution of $n^{-1/\alpha}X_n$ converges in probability to a
+measure $\mu_\alpha$, and almost surely when $\xi$ has a bounded density; they wrote that they believe the convergence is
+almost sure in general. We prove this. The law of
+$\xi$ may have atoms, and the matrices for different $n$ may be coupled arbitrarily. The main new input is a
+polynomial lower bound on the least singular value of $X_n+M$ whose failure probability is $O(n^{-h})$ for any
+prescribed $h$; it holds for every entry law that is not constant and has a finite moment of some positive order. We
+also prove almost sure convergence to $\mu_\alpha$ of the eigenvalue distribution of $a_n^{-1}X_n$ under the
+regular-variation hypothesis of Bordenave, Caputo and Chafa\"i alone, where $n\Pp(|\xi|>a_n)\to1$. Finally we note that
+the tail constant $1$ cannot be dropped when the normalization is $n^{-1/\alpha}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For an $n\times n$ complex matrix $A$ let $\lambda_1(A),\dots,\lambda_n(A)$ be its eigenvalues (with multiplicity)
+and $s_1(A)\ge\dots\ge s_n(A)\ge0$ its singular values. Its \emph{eigenvalue distribution} and \emph{singular value
+distribution} are the probability measures
+\[
+\mu_A=\frac1n\sum_{k=1}^n\delta_{\lambda_k(A)}\quad\text{on }\mathbb C,\qquad
+\nu_A=\frac1n\sum_{k=1}^n\delta_{s_k(A)}\quad\text{on }[0,\infty).
+\]
+We write $\|A\|=s_1(A)$ for the operator norm and $I$ for the identity matrix.
+
+Let $0<\alpha<2$ and let $\xi$ be a complex random variable such that
+\begin{equation}\label{eq:tail1}
+\lim_{t\to\infty}t^\alpha\,\Pp(|\xi|\ge t)=1,
+\end{equation}
+and such that, as $t\to\infty$, the conditional law of $\xi/|\xi|$ given $|\xi|\ge t$ converges to a probability
+measure on the unit circle $\{z\in\mathbb C:|z|=1\}$. These are the hypotheses of Bordenave and
+Chafa\"i~\cite[(6.1) and Section~6.1]{BC}. For $n\ge1$ let $X_n=(X_{ij})_{1\le i,j\le n}$ be a random matrix whose
+entries are independent copies of $\xi$. Following~\cite{BCC}, Bordenave and Chafa\"i state that there is a
+probability measure $\mu_\alpha$ on $\mathbb C$ such that $\mu_{n^{-1/\alpha}X_n}$ converges weakly to $\mu_\alpha$ in
+probability, and almost surely if $\xi$ has a bounded density~\cite[p.~39, Theorem~6.2 and the sentence before
+it]{BC}. The almost sure part, under a bounded density, is~\cite[Theorem~1.2]{BCC}. Directly after this theorem they write: ``We believe that theorem
+6.2 can be upgraded to an a.s.\ weak convergence, but our method does not catch this due to slow `in probability'
+controls on small singular values''~\cite[p.~39]{BC}.
+
+In~\cite[Section~6.6]{BC} they show how the upgrade would follow. One needs, for each fixed $z\in\mathbb C$, a number
+$b>0$ such that almost surely $s_n(n^{-1/\alpha}X_n-zI)\ge n^{-b}$ for all large $n$. With a bounded density this comes
+from a polynomial bound with summable failure probability~\cite[Lemma~4.12 and Remark~4.17]{BC}. Without a density the
+survey has the bound $\Pp(s_n(X_n+M)\le n^{-b})\le c\sqrt{\log n/n}$~\cite[Lemma~6.4]{BC}, which comes from a general
+estimate with an additive term $n^{-1/2}$ and is not summable in $n$~\cite[Appendix~A, Lemma~A.1 and the paragraph
+after it]{BC}.
+
+The same issue appears in the work of Bordenave, Caputo and Chafa\"i~\cite{BCC}. Their hypothesis (H1) asks that
+$\Pp(|\xi|\ge t)=L(t)t^{-\alpha}$ for $t\ge1$ with $L$ slowly varying, together with an angular limit. Under (H1) alone
+they prove almost sure convergence of $\nu_{a_n^{-1}X_n-zI}$ for every $z$~\cite[Theorem~1.1]{BCC}. They prove almost
+sure convergence of $\mu_{a_n^{-1}X_n}$ to $\mu_\alpha$ under (H1) together with a tail constant (H2) and a bounded
+density (H3)~\cite[Theorem~1.2]{BCC}. About (H3) they write: ``The removal of this hypothesis can be done by
+adapting the Rudelson and Vershynin approach already used by G\"otze and Tikhomirov''~\cite[Section~3.2]{BCC}. This
+route is carried out in~\cite[Appendix~A]{BC}: the proof of~\cite[Lemma~A.1]{BC} follows the works of Litvak, Pajor,
+Rudelson and Tomczak-Jaegermann and of Rudelson and Vershynin that were used by G\"otze and
+Tikhomirov~\cite[p.~54]{BC}. The resulting bound has the additive term $n^{-1/2}$, which is not summable in $n$, and it
+gives convergence in probability only.
+
+For the least singular value, Tao and Vu prove that if $\xi$ has finite nonzero variance, then for every $A,C_1>0$
+there is $B$ with $\Pp(\|(M+X_n)^{-1}\|\ge n^B)=O(n^{-A})$ whenever $\|M\|\le n^{C_1}$~\cite[Theorem~2.1]{TV}. They
+remark that it suffices for the entries to be dominated in a Fourier-analytic sense by a single variable with
+controlled second moment~\cite[Remark~2.8]{TV}. Bounds without moment assumptions exist, but they carry an additive
+error: $n^{-1/2}$ in~\cite[Lemma~A.1]{BC}, and a term of order at least $n^{-1/8}$ for heavy-tailed elliptic
+matrices~\cite[Theorem~5.1]{CO}. Campbell and O'Rourke use the latter to prove convergence in probability of the
+eigenvalue distributions of heavy-tailed elliptic matrices~\cite[Theorem~1.6]{CO}. The bound of
+Livshyts~\cite[Corollary~1]{Liv} assumes $\mathbb E\|A\|_{HS}^2\le Kn^2$, which fails when $\mathbb E|\xi|^2=\infty$.
+For row-normalized heavy-tailed matrices, Heiny and Louvaris prove a polynomial least singular value bound under a
+bounded density~\cite[Proposition~3.14]{HL}, and this is the only step of their eigenvalue theorem that uses the
+density~\cite[Section~3]{HL}.
+
+\subsection*{Results}
+All matrices $X_n$, $n\ge1$, are defined on one probability space. We make no assumption on the joint law of
+$(X_n)_{n\ge1}$; for example, $X_n$ may be the upper left $n\times n$ block of an infinite array.
+
+\begin{theorem}\label{thm:main}
+Let $0<\alpha<2$ and let $\xi$ satisfy~\eqref{eq:tail1} and the angular condition of~\cite[Section~6.1]{BC} stated
+above. Then almost surely $\mu_{n^{-1/\alpha}X_n}$ converges weakly to $\mu_\alpha$, the measure
+of~\cite[Theorem~6.2]{BC}.
+\end{theorem}
+
+The law of $\xi$ may have atoms; then $X_n$ is singular with positive probability for every $n$. The main step is
+the following estimate, which needs neither a density nor a second moment.
+
+\begin{theorem}\label{thm:lsv}
+Let $\xi$ be a complex random variable that is not almost surely constant and satisfies $\mathbb E|\xi|^{s_0}<\infty$ for
+some $s_0>0$. For all $d,h>0$ there are $B,C<\infty$ and $n_0$ such that for every $n\ge n_0$ and every deterministic
+$M\in M_n(\mathbb C)$ with $\|M\|\le n^d$,
+\[
+\Pp\bigl(s_n(X_n+M)\le n^{-B}\bigr)\le Cn^{-h}.
+\]
+\end{theorem}
+
+Here $M_n(\mathbb C)$ is the set of $n\times n$ complex matrices. The second result removes (H2) and (H3) from the
+almost sure theorem of~\cite{BCC}. We state (H1) in full in Section~\ref{sec:proofs}.
+
+\begin{theorem}\label{thm:H1}
+Let $\xi$ satisfy hypothesis (H1) of~\cite{BCC} with $0<\alpha<2$, and let $a_n>0$ be any sequence with
+$n\Pp(|\xi|>a_n)\to1$. Then almost surely $\mu_{a_n^{-1}X_n}$ converges weakly to $\mu_\alpha$, the measure
+of~\cite[Theorems~1.2 and~1.3]{BCC}.
+\end{theorem}
+
+The measures $\mu_\alpha$ of~\cite{BC} and~\cite{BCC} coincide: for $\xi=\varepsilon W^{-1/\alpha}$ with $\varepsilon$
+a fair random sign and $W$ uniform on $(0,1)$ independent of $\varepsilon$, both~\cite[Theorem~6.2]{BC}
+and~\cite[Theorem~1.2]{BCC} apply with the normalization $n^{-1/\alpha}$. If the angular limit in
+Theorem~\ref{thm:main} holds for every Borel subset of the circle, as in (H1), then Theorem~\ref{thm:main} is the case
+$a_n=n^{1/\alpha}$ of Theorem~\ref{thm:H1}.
+
+The constant $1$ in~\eqref{eq:tail1} fixes the scale. Membership of $\xi$ in the domain of attraction of an
+$\alpha$-stable law does not suffice with the normalization $n^{-1/\alpha}$. The next statement is a remark on
+normalization; it is a direct consequence of~\cite[Theorem~1.2]{BCC}, and we prove it in Section~\ref{sec:scale}.
+
+\begin{remark}[Normalization]\label{prop:scale}
+Let $0<\alpha<2$, let $U$ be uniform on $(0,1)$ and let $\varepsilon$ be a fair random sign independent of $U$. Put
+$Y=\varepsilon U^{-1/\alpha}$. Both $Y$ and $2Y$ satisfy (H1), (H2) and (H3) of~\cite{BCC}. If the entries of $X_n$
+are distributed as $2Y$, then almost surely $\mu_{n^{-1/\alpha}X_n}$ converges weakly to the image of $\mu_\alpha$
+under $\lambda\mapsto2\lambda$, and this image is not $\mu_\alpha$.
+\end{remark}
+
+\subsection*{Idea of the proofs}
+Theorem~\ref{thm:lsv} follows the scheme of Tao and Vu~\cite[Section~11]{TV}. A unit vector $v$ is \emph{poor} if the
+concentration function of $\sum_jv_j\xi_j$ at a small radius is small, and \emph{rich} otherwise. Poor vectors are
+handled by a row exposure argument. Rich vectors are handled by the inverse Littlewood--Offord
+theorem~\cite[Theorem~3.2]{TV}, which gives a small net for them. That theorem needs a variable with controlled second
+moment. We compare $\xi$ with a bounded variable $Z$ built from a truncation of $\xi$: the characteristic function of
+$Z$ is nonnegative and dominates $|\varphi_\xi|$, and a Gaussian smoothing turns this into a comparison of concentration
+functions (Lemma~\ref{lem:fourier}). This is the Fourier domination of~\cite[Remark~2.8]{TV}. The heavy tail enters only
+through the operator norm. We bound $\|X_n\|$ by a positive moment, and we use the bound only as a deterministic
+inequality in the approximation by net points; independence of the rows is applied to the untruncated entries.
+
+Theorems~\ref{thm:main} and~\ref{thm:H1} then follow the reduction of~\cite[Section~6.6]{BC}. Theorem~\ref{thm:lsv} and the
+Borel--Cantelli lemma confine the singular values of $a_n^{-1}X_n-zI$ to $[n^{-b},n^b]$ for large $n$, so the log
+determinant equals an integral of a function of total variation $O(\log n)$. A concentration inequality for matrices
+with independent rows~\cite[Lemma~4.18]{BC} gives almost sure convergence at each fixed $z$. A potential-theoretic
+argument (Lemma~\ref{lem:spatial}) turns convergence at almost every $z$ into weak convergence of the eigenvalue
+distributions.
+
+The convergence at each fixed $z$ needs convergence in probability first. For this we use the convergence of the
+singular value distributions~\cite[Theorem~6.3]{BC}, \cite[Theorem~1.1]{BCC} and prove the uniform integrability of
+$\log$ directly, under regular variation alone (Proposition~\ref{prop:common}). The new estimate (Lemma~\ref{lem:capped}) bounds a capped negative second
+moment of the distance from a row to a subspace. Its proof splits the distance at a sequence of truncation levels and
+uses Talagrand's inequality at each level.
+
+Section~\ref{sec:prelim} collects tools and facts on regular variation. Section~\ref{sec:lsv} proves
+Theorem~\ref{thm:lsv}. Section~\ref{sec:herm} passes from logarithmic potentials to eigenvalue distributions.
+Section~\ref{sec:small} proves the uniform integrability near $0$, and Section~\ref{sec:proofs} proves
+Theorems~\ref{thm:main} and~\ref{thm:H1}. Section~\ref{sec:scale} proves the claims of Remark~\ref{prop:scale}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Tools}\label{sec:prelim}
+
+\subsection{Matrix facts}
+For $x,y\in\mathbb C^n$ let $\|x\|$ be the Euclidean norm, $\|x\|_\infty=\max_j|x_j|$, and for a subspace $W$ let
+$\operatorname{dist}(x,W)=\min_{w\in W}\|x-w\|$. For a matrix $A$ with rows $R_1,\dots,R_m$ put
+$R_{-i}=\operatorname{span}\{R_j:j\ne i\}$. The logarithmic potential of a probability measure $\mu$ on $\mathbb C$ is
+$U_\mu(z)=-\int\log|z-\lambda|\,d\mu(\lambda)\in(-\infty,+\infty]$. Let $\mathcal P(\mathbb C)$ be the set of
+probability measures on $\mathbb C$ that integrate $\log|\cdot|$ near infinity~\cite[Section~4.1]{BC}.
+
+\begin{lemma}\label{lem:facts}
+Let $A,A'\in M_n(\mathbb C)$.
+\begin{enumerate}
+\item[(a)] $\max_k|s_k(A)-s_k(A')|\le s_1(A-A')$ \cite[(1.6)]{BC}.
+\item[(b)] $n^{-1/2}\min_i\operatorname{dist}(R_i,R_{-i})\le s_n(A)\le\min_i\operatorname{dist}(R_i,R_{-i})$, where
+$R_i$ are the rows of $A$~\cite[Lemma~4.16]{BC}.
+\item[(c)] If $B$ is a $k\times n$ matrix of rank $k\le n$ with rows $R_1,\dots,R_k$, then
+$\sum_{l=1}^ks_l(B)^{-2}=\sum_{i=1}^k\operatorname{dist}(R_i,R_{-i})^{-2}$~\cite[Lemma~4.14]{BC},
+\cite[Lemma~B.3]{BCC}. Here $s_l(B)$ are the square roots of the eigenvalues of $BB^*$ in decreasing order.
+\item[(d)] If $B$ is obtained from $A$ by deleting $n-k$ rows, then $s_l(A)\ge s_l(B)$ for
+$1\le l\le k$~\cite[Lemma~B.4]{BCC}.
+\item[(e)] For $0<q\le2$, $\sum_ks_k(A)^q\le\sum_k\|R_k\|^q$~\cite[Lemma~B.6]{BCC}, and
+$\sum_k|\lambda_k(A)|^q\le\sum_ks_k(A)^q$~\cite[(B.6)]{BCC}.
+\item[(f)] For every $z\in\mathbb C$, $U_{\mu_A}(z)=-\frac1n\log|\det(A-zI)|=-\int\log s\,d\nu_{A-zI}(s)$, with the
+value $+\infty$ when $z$ is an eigenvalue~\cite[(4.7)]{BC}; the value at eigenvalues is correct because
+$|\det(A-zI)|=\prod_k|\lambda_k(A)-z|=\prod_ks_k(A-zI)$.
+\end{enumerate}
+\end{lemma}
+
+The \emph{total variation} of $f:\mathbb R\to\mathbb R$ is $\|f\|_{TV}=\sup\sum_k|f(x_{k+1})-f(x_k)|$ over increasing
+sequences $(x_k)_{k\in\mathbb Z}$.
+
+\begin{lemma}[{\cite[Lemma~4.18]{BC}}]\label{lem:conc}
+Let $M$ be an $n\times n$ random matrix with independent rows. Let $f:\mathbb R\to\mathbb R$ tend to $0$ at $\pm\infty$
+with $\|f\|_{TV}\le1$. Then for every $t\ge0$,
+$\Pp\bigl(|\int f\,d\nu_M-\mathbb E\int f\,d\nu_M|\ge t\bigr)\le2\exp(-2nt^2)$.
+\end{lemma}
+
+\begin{lemma}[Talagrand; {\cite[p.~23, footnote~17]{BC}}]\label{lem:talagrand}
+Let $t>0$, let $\zeta_1,\dots,\zeta_N$ be independent and identically distributed complex random variables with
+$|\zeta_j|\le t$, and let $F:\{w\in\mathbb C:|w|\le t\}^N\to\mathbb R$ be convex and $1$-Lipschitz. Let $M_F$ be a median
+of $F(\zeta_1,\dots,\zeta_N)$. Then $\Pp(|F(\zeta_1,\dots,\zeta_N)-M_F|\ge r)\le4e^{-r^2/(16t^2)}$ for every $r\ge0$.
+\end{lemma}
+
+The form stated in~\cite[Theorem~3.4]{BCC}, for product measures on the unit disk, has the exponent $-r^2/4$; the
+weaker constant above is all we need.
+
+\begin{lemma}[Unicity; {\cite[Lemma~4.1]{BC}}]\label{lem:unicity}
+If $\mu,\mu'\in\mathcal P(\mathbb C)$ and $U_\mu=U_{\mu'}$ Lebesgue-almost everywhere, then $\mu=\mu'$.
+\end{lemma}
+
+\subsection{Regular variation}
+Write $G(t)=\Pp(|\xi|\ge t)$ and $p(t)=\Pp(|\xi|>t)$. We say that $\xi$ has a \emph{regularly varying tail of index
+$-\alpha$} if
+\begin{equation}\label{eq:RV}
+G(t)>0\ \text{for all }t\quad\text{and}\quad\lim_{t\to\infty}\frac{G(\lambda t)}{G(t)}=\lambda^{-\alpha}\ \text{for
+every }\lambda>0.
+\end{equation}
+Condition~\eqref{eq:tail1} implies~\eqref{eq:RV}. So does (H1), since $G(\lambda t)/G(t)=\lambda^{-\alpha}L(\lambda
+t)/L(t)$. Fix
+\[
+\delta_\alpha=\tfrac14\min(\alpha,2-\alpha)>0 .
+\]
+
+\begin{lemma}\label{lem:RV}
+Let $0<\alpha<2$ and let $\xi$ satisfy~\eqref{eq:RV}.
+\begin{enumerate}
+\item[(a)] $p(\lambda t)/p(t)\to\lambda^{-\alpha}$ as $t\to\infty$, for every $\lambda>0$.
+\item[(b)] There are $y_0\ge1$ and $0<c_*\le1\le C_*$ such that for all $y\ge y_0$ and $\lambda\ge1$,
+\[
+c_*\lambda^{-\alpha-\delta_\alpha}\le\frac{p(\lambda y)}{p(y)}\le C_*\lambda^{-\alpha+\delta_\alpha}.
+\]
+\item[(c)] $\xi$ is not almost surely constant, and $\mathbb E|\xi|^q<\infty$ for every $0<q<\alpha$.
+\item[(d)] For $0<q\le\alpha/2$ there is $C_q$ with $\mathbb E[|\xi|^q\mathbf 1\{|\xi|>x\}]\le C_qx^qp(x)$ for
+$x\ge y_0$.
+\item[(e)] There is $C$ with $\mathbb E[|\xi|^2\mathbf 1\{|\xi|\le x\}]\le C(1+x^2p(x))$ for $x\ge y_0$.
+\item[(f)] Let $a_n>0$ satisfy $np(a_n)\to1$. Then for every $\epsilon>0$, $n^{1/\alpha-\epsilon}\le a_n\le
+n^{1/\alpha+\epsilon}$ for all large $n$, and $\sup_nna_n^{-2}\,\mathbb E[|\xi|^2\mathbf 1\{|\xi|\le a_n\}]<\infty$.
+If also $np(a_n')\to1$, then $a_n'/a_n\to1$.
+\item[(g)] Let $a_n^*=\inf\{a>0:nG(a)\le1\}$. Then $np(a_n^*)\to1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $t>0$ and $\epsilon>0$ we have $G((1+\epsilon)t)\le p(t)\le G(t)$. Hence
+\[
+\frac{G((1+\epsilon)\lambda t)}{G(t)}\le\frac{p(\lambda t)}{p(t)}\le\frac{G(\lambda t)}{G((1+\epsilon)t)} .
+\]
+By~\eqref{eq:RV} the left side tends to $((1+\epsilon)\lambda)^{-\alpha}$ and the right side to
+$\lambda^{-\alpha}(1+\epsilon)^\alpha$. Let $\epsilon\downarrow0$.
+
+(b) Write $\delta=\delta_\alpha$. By~(a) with $\lambda=2$ there is $y_0\ge1$ such that $2^{-\alpha-\delta}\le
+p(2y)/p(y)\le2^{-\alpha+\delta}$ for $y\ge y_0$. Let $y\ge y_0$ and $2^k\le\lambda<2^{k+1}$ with an integer $k\ge0$.
+Since $p$ is nonincreasing, iterating gives
+\[
+\begin{aligned}
+\frac{p(\lambda y)}{p(y)}&\le\frac{p(2^ky)}{p(y)}\le2^{-k(\alpha-\delta)}\le(\lambda/2)^{-(\alpha-\delta)},\\
+\frac{p(\lambda y)}{p(y)}&\ge\frac{p(2^{k+1}y)}{p(y)}\ge2^{-(k+1)(\alpha+\delta)}\ge(2\lambda)^{-(\alpha+\delta)} .
+\end{aligned}
+\]
+Take $C_*=2^{\alpha}$ and $c_*=2^{-2\alpha}$, using $\delta\le\alpha$. Note $p(y)\ge G(2y)>0$ for every $y$.
+
+(c) A constant has bounded modulus, while $G(t)>0$ for all $t$. By~(b), $p(t)\le C_*p(y_0)(t/y_0)^{-\alpha+\delta}$ for
+$t\ge y_0$. For $0<q<\alpha-\delta$ this gives $\mathbb E|\xi|^q=\int_0^\infty qt^{q-1}p(t)\,dt<\infty$. Since $\delta$
+can be replaced by any smaller positive number in~(b) (with other constants), this holds for every $q<\alpha$.
+
+(d) By the layer-cake formula,
+$\mathbb E[|\xi|^q\mathbf 1\{|\xi|>x\}]=x^qp(x)+\int_x^\infty qt^{q-1}p(t)\,dt$. By~(b) with $y=x$, $p(t)\le
+C_*(t/x)^{-\alpha+\delta}p(x)$ for $t\ge x$. Since $\delta\le\alpha/4$, we have $q\le\alpha/2<\alpha-\delta$. Then
+$\int_x^\infty qt^{q-1}(t/x)^{-\alpha+\delta}\,dt=qx^q/(\alpha-\delta-q)$, which gives the claim.
+
+(e) Let $x\ge2y_0$. The shells $\{2^{-k-1}x<|\xi|\le2^{-k}x\}$, for the integers $k\ge0$ with $2^{-k-1}x\ge y_0$, cover
+$\{2y_0<|\xi|\le x\}$. On the shell with index $k$ we have $|\xi|^2\le4^{-k}x^2$, and by~(b) with $y=2^{-k-1}x$ and
+$\lambda=2^{k+1}$, $p(2^{-k-1}x)\le c_*^{-1}2^{(k+1)(\alpha+\delta)}p(x)$. Hence
+\[
+\mathbb E[|\xi|^2\mathbf 1\{|\xi|\le x\}]\le4y_0^2+\sum_{k\ge0}4^{-k}x^2c_*^{-1}2^{(k+1)(\alpha+\delta)}p(x)
+\le4y_0^2+Cx^2p(x),
+\]
+because $\alpha+\delta<2$. For $y_0\le x<2y_0$ the left side is at most $4y_0^2$.
+
+(f) Since $p(a_n)\to0$ and $p>0$ everywhere, $a_n\to\infty$. Let $\delta'\in(0,\alpha)$. The proof of~(b) with
+$\delta'$ in place of $\delta_\alpha$ gives $y'\ge1$ and $c',C'>0$ with $c'\lambda^{-\alpha-\delta'}\le p(\lambda
+y')/p(y')\le C'\lambda^{-\alpha+\delta'}$ for $\lambda\ge1$. With $\lambda=a_n/y'$ and $p(a_n)\sim1/n$ this gives $n^{1/(\alpha+\delta')-o(1)}\le a_n\le n^{1/(\alpha-\delta')+o(1)}$.
+As $\delta'$ is arbitrary, the first claim follows. By~(e), for large $n$,
+$na_n^{-2}\mathbb E[|\xi|^2\mathbf 1\{|\xi|\le a_n\}]\le Cna_n^{-2}+Cnp(a_n)$, which is bounded because $a_n^2\ge
+n^{2/\alpha-\epsilon}$ and $2/\alpha>1$; each single $n$ gives a finite value. Finally, if $a_n'\ge(1+\epsilon)a_n$ for
+infinitely many $n$, then along these $n$, $np(a_n')\le np((1+\epsilon)a_n)\to(1+\epsilon)^{-\alpha}<1$ by~(a), a
+contradiction. By symmetry $a_n'/a_n\to1$.
+
+(g) Since $nG((1+\epsilon)a_n^*)\le1$ for every $\epsilon>0$ and $G>0$, we get $a_n^*\to\infty$. For $0<\epsilon<1$,
+$nG((1-\epsilon)a_n^*)>1$ and $nG((1+\epsilon)a_n^*)\le1$. By~\eqref{eq:RV},
+\[
+np(a_n^*)\ge nG((1+\epsilon)a_n^*)=nG((1-\epsilon)a_n^*)\frac{G((1+\epsilon)a_n^*)}{G((1-\epsilon)a_n^*)}
+\ge\Bigl(\frac{1+\epsilon}{1-\epsilon}\Bigr)^{-\alpha}(1+o(1)),
+\]
+\[
+np(a_n^*)\le nG(a_n^*)=nG((1+\epsilon)a_n^*)\frac{G(a_n^*)}{G((1+\epsilon)a_n^*)}\le(1+\epsilon)^\alpha(1+o(1)).
+\]
+Let $\epsilon\downarrow0$.
+\end{proof}
+
+Under~\eqref{eq:tail1}, $a_n=n^{1/\alpha}$ satisfies $np(a_n)\to1$, because $G((1+\epsilon)n^{1/\alpha})\le
+p(n^{1/\alpha})\le G(n^{1/\alpha})$ and $nG(\lambda n^{1/\alpha})\to\lambda^{-\alpha}$.
+
+\subsection{Moments of the singular values}
+The next lemma is~\cite[Lemma~3.1]{BCC}. Its proof there uses the bound
+$\Pp(\max_ja_n^{-1}|X_{1j}|\ge t)\le2t^{-\alpha}$ for all $t\ge1$, which needs $L(a_nt)\le2L(a_n)$ for all $t\ge1$. This
+can fail when $L$ is unbounded, for instance $L(t)=\log(e+t)$. The conclusion of~\cite[Lemma~3.1]{BCC} remains true
+under (H1): Lemma~\ref{lem:moment} below contains it, with an argument that uses Lemma~\ref{lem:RV}(b) in place of
+that bound. Also, the inequality~\cite[(3.2)]{BCC} has the coefficient $2^{2r-1}$, where $2r<1$; for $0<2r<1$ the
+valid inequality is $(x+y)^{2r}\le x^{2r}+y^{2r}$ for $x,y\ge0$, with coefficient $1$. This changes only a
+constant.
+
+\begin{lemma}\label{lem:moment}
+Let $\xi$ satisfy~\eqref{eq:RV} with $0<\alpha<2$, let $a_n>0$ satisfy $np(a_n)\to1$, and put $\varsigma=\alpha/8$. Let
+$R_1,\dots,R_n$ be the rows of $a_n^{-1}X_n$ and $Z_n=\frac1n\sum_{i=1}^n\|R_i\|^\varsigma$. Then $\sup_n\mathbb EZ_n<\infty$
+and $Z_n-\mathbb EZ_n\to0$ almost surely. Consequently, almost surely,
+\[
+\limsup_n\int s^\varsigma\,d\nu_{a_n^{-1}X_n}(s)<\infty,\qquad\limsup_n\int|\lambda|^\varsigma\,d\mu_{a_n^{-1}X_n}(\lambda)<\infty,
+\]
+and $\int s^\varsigma\,d\nu_{a_n^{-1}X_n-zI}(s)\le Z_n+|z|^\varsigma$ for every $z\in\mathbb C$ and $n$.
+\end{lemma}
+
+\begin{proof}
+Let $V_j=|X_{1j}|/a_n$ and $S=\sum_{j=1}^nV_j^2$, so $\|R_1\|^{4\varsigma}=S^{2\varsigma}$ and $2\varsigma=\alpha/4<1$. For $x,y\ge0$ and
+$0<c\le1$ we have $(x+y)^c\le x^c+y^c$. Split $S=S_\le+S_>$ with
+$S_\le=\sum_jV_j^2\mathbf 1\{V_j\le1\}$. By concavity and Jensen's inequality, $\mathbb ES_\le^{2\varsigma}\le(\mathbb
+ES_\le)^{2\varsigma}$, and $\mathbb ES_\le=na_n^{-2}\mathbb E[|\xi|^2\mathbf 1\{|\xi|\le a_n\}]$ is bounded by
+Lemma~\ref{lem:RV}(f). By subadditivity, $S_>^{2\varsigma}\le\sum_jV_j^{4\varsigma}\mathbf 1\{V_j>1\}$, so for large $n$, by
+Lemma~\ref{lem:RV}(d) with $q=4\varsigma=\alpha/2$,
+\[
+\mathbb ES_>^{2\varsigma}\le na_n^{-4\varsigma}\mathbb E[|\xi|^{4\varsigma}\mathbf 1\{|\xi|>a_n\}]\le C_{4\varsigma}np(a_n),
+\]
+which is bounded. For each single $n$, $\mathbb ES^{2\varsigma}\le na_n^{-4\varsigma}\mathbb E|\xi|^{4\varsigma}<\infty$ by
+Lemma~\ref{lem:RV}(c). Hence $\Theta:=\sup_n\mathbb E\|R_1\|^{4\varsigma}<\infty$, and $\mathbb EZ_n=\mathbb
+E\|R_1\|^\varsigma\le\Theta^{1/4}$.
+
+For fixed $n$ the variables $Y_i=\|R_i\|^\varsigma-\mathbb E\|R_i\|^\varsigma$ are independent, centered and identically distributed,
+with $\mathbb EY_1^4\le16\Theta$ and $\mathbb EY_1^2\le4\Theta^{1/2}$. Expanding the fourth power,
+\[
+\mathbb E(Z_n-\mathbb EZ_n)^4=n^{-4}\bigl(n\mathbb EY_1^4+3n(n-1)(\mathbb EY_1^2)^2\bigr)\le64\Theta n^{-2}.
+\]
+So $\mathbb E\sum_n(Z_n-\mathbb EZ_n)^4<\infty$, and $Z_n-\mathbb EZ_n\to0$ almost surely. This uses no relation between
+different $n$. By Lemma~\ref{lem:facts}(e), $\int s^\varsigma\,d\nu_{a_n^{-1}X_n}\le Z_n$ and $\int|\lambda|^\varsigma\,d\mu_{a_n^{-1}X_n}
+\le Z_n$. By Lemma~\ref{lem:facts}(a), $s_k(A-zI)\le s_k(A)+|z|$, and $(x+y)^\varsigma\le x^\varsigma+y^\varsigma$ gives the last claim.
+\end{proof}
+
+\section{The least singular value}\label{sec:lsv}
+
+In this section $\xi$ is not almost surely constant and $\mathbb E|\xi|^{s_0}<\infty$ for some $s_0>0$. For a complex random
+variable $x$, a vector $v\in\mathbb C^n$ and $r>0$, let
+\[
+W_x(v)=\sum_{j=1}^nv_jx_j,\qquad Q_x(v,r)=\sup_{z\in\mathbb C}\Pp\bigl(|W_x(v)-z|\le r\bigr),
+\]
+where $x_1,\dots,x_n$ are independent copies of $x$. This is the small ball probability $p_{r,x}(v)$
+of~\cite[Definition~3.1]{TV}. For $t,w\in\mathbb C$ let $\langle t,w\rangle=\operatorname{Re}(\bar tw)$, the real inner
+product of $\mathbb R^2$, and let $\varphi_x(t)=\mathbb Ee^{i\langle t,x\rangle}$ be the characteristic function of $x$.
+
+\subsection{Two separated disks}
+Since $\xi$ is not constant, the support of its law contains two points $a\ne b$. Put $\rho_\xi=|a-b|/3$ and
+\[
+m_\xi=\min\bigl(\Pp(|\xi-a|\le\rho_\xi),\Pp(|\xi-b|\le\rho_\xi)\bigr)>0 .
+\]
+
+\begin{lemma}\label{lem:disks}
+For every closed disk $D$ of radius less than $\rho_\xi/2$, $\Pp(\xi\in D)\le1-m_\xi$. Consequently, for every unit
+vector $u\in\mathbb C^n$ and every $0<r<\rho_\xi/(2\sqrt n)$, $Q_\xi(u,r)\le1-m_\xi$.
+\end{lemma}
+
+\begin{proof}
+The closed disks of radius $\rho_\xi$ around $a$ and $b$ are at distance $|a-b|-2\rho_\xi=\rho_\xi$ from each other. A
+disk of diameter less than $\rho_\xi$ misses one of them, and that one has mass at least $m_\xi$. For the second claim,
+pick $i$ with $|u_i|\ge n^{-1/2}$, which exists since $\|u\|=1$. Condition on $(\xi_j)_{j\ne i}$. The event
+$|W_\xi(u)-z|\le r$ says that $\xi_i$ lies in a closed disk of radius $r/|u_i|\le\sqrt n\,r<\rho_\xi/2$, determined by
+the other entries. Its conditional probability is at most $1-m_\xi$.
+\end{proof}
+
+\subsection{Fourier comparison}
+Choose $T>\max(|a|,|b|)+|a-b|$ and put $q=\Pp(|\xi|\le T)>0$. Let $Y$ have the conditional law of $\xi$ given
+$|\xi|\le T$. The two disks of Lemma~\ref{lem:disks} lie in $\{|w|\le T\}$ and are disjoint, and $Y$ gives each of them
+positive mass, so $Y$ is not constant. Let $Y'$ be an independent copy of $Y$ and let $I$ be a Bernoulli variable with
+$\Pp(I=1)=q^2/2$, independent of $(Y,Y')$. Put
+\[
+Z=I\,(Y-Y').
+\]
+Then $|Z|\le2T$. $Z$ is not constant, since $\Pp(Z=0)\ge1-q^2/2>0$ and $\Pp(Z\ne0)=\frac{q^2}2\Pp(Y\ne Y')>0$. So $Z$
+has finite nonzero variance.
+
+\begin{lemma}\label{lem:fourier}
+There is an absolute constant $C_1$ such that $Q_\xi(v,r)\le C_1Q_Z(v,r)$ for all $n$, all $v\in\mathbb C^n$ and all
+$r>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $|\varphi_\xi(t)|\le\varphi_Z(t)$ for all $t\in\mathbb C$.} Let $\xi'$ be an independent copy of $\xi$.
+Since $\xi-\xi'$ is symmetric, $|\varphi_\xi(t)|^2=\mathbb Ee^{i\langle t,\xi-\xi'\rangle}=\mathbb
+E\cos\langle t,\xi-\xi'\rangle$. The integrand $1-\cos\langle t,\xi-\xi'\rangle$ is nonnegative, so keeping only the
+event $\{|\xi|\le T,|\xi'|\le T\}$, of probability $q^2$, gives
+\[
+1-|\varphi_\xi(t)|^2\ge q^2\,\mathbb E\bigl[1-\cos\langle t,Y-Y'\rangle\bigr]=q^2\bigl(1-|\varphi_Y(t)|^2\bigr).
+\]
+Put $\varpi=q^2(1-|\varphi_Y(t)|^2)\in[0,1]$. Then $|\varphi_\xi(t)|\le\sqrt{1-\varpi}\le1-\varpi/2$. On the other hand
+\[
+\varphi_Z(t)=1-\tfrac{q^2}2+\tfrac{q^2}2\,\mathbb Ee^{i\langle t,Y-Y'\rangle}=1-\tfrac{q^2}{2}\bigl(1-|\varphi_Y(t)|^2\bigr)
+=1-\varpi/2 .
+\]
+In particular $\varphi_Z$ is real and $\varphi_Z\ge1-q^2/2>0$.
+
+\emph{Step 2: sums.} Since $\langle t,v_jx\rangle=\langle\bar v_jt,x\rangle$, independence gives
+$\varphi_{W_x(v)}(t)=\prod_j\varphi_x(\bar v_jt)$. By Step~1 and since all factors $\varphi_Z(\bar v_jt)$ are
+nonnegative, $|\varphi_{W_\xi(v)}(t)|\le\varphi_{W_Z(v)}(t)$ for every $t$.
+
+\emph{Step 3: Gaussian smoothing.} For $w\in\mathbb C$ and $r>0$,
+\[
+e^{-|w|^2/(2r^2)}=\int_{\mathbb R^2}g_r(t)e^{i\langle t,w\rangle}\,dt,\qquad g_r(t)=\frac{r^2}{2\pi}e^{-r^2|t|^2/2}\ge0,
+\]
+since $g_r$ is the density of a centered Gaussian vector in $\mathbb R^2$ with covariance $r^{-2}I$. Fix $z\in\mathbb
+C$. On the disk $|w-z|\le r$ we have $e^{-|w-z|^2/(2r^2)}\ge e^{-1/2}$. Hence, by Fubini's theorem and Step~2,
+\[
+\begin{aligned}
+\Pp(|W_\xi(v)-z|\le r)&\le e^{1/2}\,\mathbb Ee^{-|W_\xi(v)-z|^2/(2r^2)}
+=e^{1/2}\int g_r(t)e^{-i\langle t,z\rangle}\varphi_{W_\xi(v)}(t)\,dt\\
+&\le e^{1/2}\int g_r(t)\varphi_{W_Z(v)}(t)\,dt .
+\end{aligned}
+\]
+The last integral equals $\mathbb Ee^{-|W_Z(v)|^2/(2r^2)}$.
+
+\emph{Step 4: squares.} Identify $\mathbb C$ with $\mathbb R^2$ and cover it by the disjoint squares
+$S_m=r(m+[0,1)^2)$, $m\in\mathbb Z^2$. Each $S_m$ lies in the closed disk of radius $r/\sqrt2$ around its center, so
+$\Pp(W_Z(v)\in S_m)\le Q_Z(v,r)$. Therefore
+\[
+\mathbb Ee^{-|W_Z(v)|^2/(2r^2)}\le\sum_{m\in\mathbb Z^2}\Pp(W_Z(v)\in S_m)\sup_{w\in S_m}e^{-|w|^2/(2r^2)}\le
+C_0\,Q_Z(v,r),
+\]
+where $C_0=\sum_{m\in\mathbb Z^2}\sup_{y\in m+[0,1)^2}e^{-|y|^2/2}$. This sum is finite: it factors over the two
+coordinates, and $\sum_{k\in\mathbb Z}\sup_{y\in[k,k+1)}e^{-y^2/2}\le2+2\sum_{k\ge1}e^{-k^2/2}$. Take the supremum over
+$z$ in Step~3 and put $C_1=e^{1/2}C_0$.
+\end{proof}
+
+\subsection{The net}
+A complex random variable $x$ has \emph{$\kappa$-controlled second moment}, $\kappa\ge1$, if $\mathbb E|x|^2\le\kappa$
+and $\mathbb E[\operatorname{Re}(zx-w)^2\mathbf 1\{|x|\le\kappa\}]\ge\kappa^{-1}\operatorname{Re}(z)^2$ for all
+$z,w\in\mathbb C$~\cite[Definition~2.2]{TV}. By~\cite[Lemma~2.4]{TV}, since $Z$ has finite nonzero variance, there are a
+real $\vartheta$ and $\kappa\ge1$ such that $e^{i\vartheta}Z$ has $\kappa$-controlled second moment. Since
+$W_{e^{i\vartheta}Z}(v)=e^{i\vartheta}W_Z(v)$ and disks are mapped to disks of the same radius,
+$Q_{e^{i\vartheta}Z}(v,r)=Q_Z(v,r)$.
+
+\begin{lemma}\label{lem:net}
+Let $0<\epsilon\le1$. Let $\beta_n=c_\beta n^{e_1}$ and $p_n=c_pn^{-e_2}$ with constants $c_\beta,c_p>0$, $e_1\in\mathbb R$
+and $e_2\ge0$, and let $\Omega_n$ be any set of unit vectors $v\in\mathbb C^n$ with $Q_\xi(v,\beta_n)\ge p_n$. Then for
+all large $n$ there is a set $\mathcal U_n\subseteq\Omega_n$ with
+\[
+|\mathcal U_n|\le n^{(-1/2+\epsilon)n}(C_1/p_n)^n+\exp(o(n))
+\]
+such that every $v\in\Omega_n$ has some $u\in\mathcal U_n$ with $\|v-u\|_\infty\le2\beta_n$. The term $o(n)$ depends
+only on $\xi$, $\epsilon$ and the constants $c_\beta,c_p,e_1,e_2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:fourier}, every $v\in\Omega_n$ has $Q_{e^{i\vartheta}Z}(v,\beta_n)=Q_Z(v,\beta_n)\ge p_n/C_1$. The
+variable $e^{i\vartheta}Z$ has $\kappa$-controlled second moment, $\beta_n\ge\exp(-n^{\epsilon/2})$ for large $n$, and
+$p_n/C_1=n^{-O(1)}$. By the inverse Littlewood--Offord theorem of Tao and Vu~\cite[Theorem~3.2]{TV}, for large $n$
+there is a set $\mathcal S_n\subset\mathbb C^n$ of size at most $n^{(-1/2+\epsilon)n}(p_n/C_1)^{-n}+\exp(o(n))$ such
+that every $v\in\Omega_n$ is within $\ell^\infty$ distance $\beta_n$ of a point of $\mathcal S_n$. For each
+$v'\in\mathcal S_n$ whose closed $\ell^\infty$ ball of radius $\beta_n$ meets $\Omega_n$, choose one point of
+$\Omega_n$ in this ball. Let $\mathcal U_n$ be the set of chosen points. If $v\in\Omega_n$ and
+$\|v-v'\|_\infty\le\beta_n$ with $v'\in\mathcal S_n$, then the point $u$ chosen for $v'$ satisfies
+$\|v-u\|_\infty\le2\beta_n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:lsv}}
+Fix $d,h>0$. Define the constants
+\[
+u_0=\frac{h+3}{s_0},\quad D=\max(d,1+u_0)+1,\quad J=\lceil8(h+2)\rceil,\quad K_1=\lceil16(h+2)\rceil,\quad
+B=J(D+2)+2,
+\]
+and the radii
+\[
+\tau=n^{-B},\qquad r_0=4\sqrt n\,\tau,\qquad r_j=n^{j(D+2)}r_0\quad(0\le j\le J).
+\]
+Then $r_J=4n^{1/2+J(D+2)-B}=4n^{-3/2}\le n^{-1}$ for $n\ge16$. Let $M\in M_n(\mathbb C)$ be deterministic with
+$\|M\|\le n^d$ and put $H=X_n+M$. Let $H_1,\dots,H_n$ be the rows of $H$, so that $(Hv)_i=H_iv=\sum_lH_{il}v_l$. Since
+$s_n(H)=\min_{\|v\|=1}\|Hv\|$ and the minimum is attained,
+\[
+\{s_n(H)\le\tau\}=\{\|Hv\|\le\tau\text{ for some unit }v\in\mathbb C^n\}.
+\]
+Call a unit vector $v$ \emph{poor} if $Q_\xi(v,r_0)\le n^{-h-2}$ and \emph{rich} otherwise. Let $E_{\rm poor}$ and
+$E_{\rm rich}$ be the events that $\|Hv\|\le\tau$ for some poor, respectively rich, unit vector $v$.
+
+\emph{The norm.} By the union bound and Markov's inequality, $\Pp(\max_{i,j}|X_{ij}|>n^{u_0})\le
+n^2\Pp(|\xi|>n^{u_0})\le n^{2-u_0s_0}\mathbb E|\xi|^{s_0}=\mathbb E|\xi|^{s_0}\,n^{-h-1}$. Since $\|X_n\|\le
+n\max_{i,j}|X_{ij}|$ (the Hilbert--Schmidt norm dominates the operator norm), and $\|H\|\le\|X_n\|+n^d$,
+\begin{equation}\label{eq:norm}
+\Pp(\|H\|>n^D)\le\mathbb E|\xi|^{s_0}\,n^{-h-1}\qquad(n\ge2).
+\end{equation}
+
+\emph{Poor vectors.} If $s_n(H)\le\tau$, then also $s_n(H^*)\le\tau$, so there is a unit vector $w\in\mathbb C^n$ with
+$\|w^*H\|=\|H^*w\|\le\tau$. Some coordinate has $|w_i|\ge n^{-1/2}$. For $1\le i\le n$ let $F_i$ be the event that such
+a $w$ exists with $|w_i|\ge n^{-1/2}$. Then $E_{\rm poor}\subseteq\bigcup_iF_i$, since $E_{\rm poor}\subseteq\{s_n(H)\le
+\tau\}$.
+
+Fix $i$. Let $H_{-i}$ be the $(n-1)\times n$ matrix of the rows $H_k$, $k\ne i$. The set of poor unit vectors is a
+subset of a separable metric space, so it has a countable dense subset $\{x^{(1)},x^{(2)},\dots\}$. Let $u^{(i)}=x^{(m)}$ for the
+least $m$ with $\|H_{-i}x^{(m)}\|\le2\tau$, and leave $u^{(i)}$ undefined if there is none. Then $u^{(i)}$ is a measurable
+function of the rows $H_k$, $k\ne i$. On $E_{\rm poor}$ there is a poor $v$ with $\|H_{-i}v\|\le\|Hv\|\le\tau$; choosing
+$x^{(m)}$ with $\|H\|\|x^{(m)}-v\|\le\tau$ gives $\|H_{-i}x^{(m)}\|\le2\tau$, so $u=u^{(i)}$ is defined. On $E_{\rm poor}\cap F_i$
+we then have, with $w$ as in $F_i$,
+\[
+\bar w_iH_iu=w^*Hu-\sum_{k\ne i}\bar w_kH_ku,
+\]
+and by the Cauchy--Schwarz inequality $|w^*Hu|\le\|w^*H\|\le\tau$ and $|\sum_{k\ne i}\bar w_kH_ku|\le\|w\|\,
+\|H_{-i}u\|\le2\tau$. Hence $|w_i||H_iu|\le3\tau$ and $|H_iu|\le3\sqrt n\,\tau\le r_0$. Now
+$H_iu=\sum_lX_{il}u_l+(Mu)_i$. Conditionally on the rows $k\ne i$, the vector $u$ and the number $(Mu)_i$ are fixed
+and the row $(X_{il})_l$ has independent entries distributed as $\xi$, so the conditional probability that
+$|H_iu|\le r_0$ is at most $Q_\xi(u,r_0)\le n^{-h-2}$, as $u$ is poor. Therefore $\Pp(E_{\rm poor}\cap F_i)\le
+n^{-h-2}$ and
+\begin{equation}\label{eq:poor}
+\Pp(E_{\rm poor})\le n^{-h-1}.
+\end{equation}
+This step does not use the size of $\|H\|$.
+
+\emph{Classes of rich vectors.} Let $v$ be rich. The function $j\mapsto Q_\xi(v,r_j)$ is nondecreasing and at most $1$.
+If $Q_\xi(v,r_{j+1})>n^{1/8}Q_\xi(v,r_j)$ for all $0\le j<J$, then $Q_\xi(v,r_J)>n^{J/8}Q_\xi(v,r_0)>n^{J/8-h-2}\ge1$, which
+is impossible. So some $j<J$ has $Q_\xi(v,r_{j+1})\le n^{1/8}Q_\xi(v,r_j)$. Moreover $Q_\xi(v,r_j)\in(n^{-h-2},1]$, and
+$n^{-K_1/16}\le n^{-h-2}$. For $0\le j<J$ and $1\le k\le K_1$ let $\Omega_{j,k}$ be the set of rich unit vectors $v$
+with
+\[
+Q_\xi(v,r_{j+1})\le n^{1/8}Q_\xi(v,r_j)\qquad\text{and}\qquad n^{-k/16}<Q_\xi(v,r_j)\le n^{-(k-1)/16}.
+\]
+Every rich vector lies in some $\Omega_{j,k}$, and there are $JK_1$ classes, a number that does not depend on $n$.
+
+\emph{One class.} Fix $j,k$ and put $p_k=n^{-k/16}$. Apply Lemma~\ref{lem:net} with $\epsilon=1/16$,
+$\beta_n=r_j=4n^{1/2+j(D+2)-B}$, $p_n=p_k$ and $\Omega_n=\Omega_{j,k}$. It gives a deterministic set
+$\mathcal U_{j,k}\subseteq\Omega_{j,k}$ with
+\[
+|\mathcal U_{j,k}|\le n^{(-1/2+1/16)n}C_1^np_k^{-n}+\exp(o(n)),
+\]
+such that every $v\in\Omega_{j,k}$ has some $u\in\mathcal U_{j,k}$ with $\|v-u\|_\infty\le2r_j$, hence
+$\|v-u\|\le2\sqrt n\,r_j$. Suppose $\|Hv\|\le\tau$ for some $v\in\Omega_{j,k}$ and $\|H\|\le n^D$. For the
+corresponding $u$, using $\tau=r_0/(4\sqrt n)\le r_j$ and $n\ge3$,
+\[
+\|Hu\|\le\|Hv\|+\|H\|\,\|u-v\|\le\tau+2n^{D+1/2}r_j\le n^{D+2}r_j=r_{j+1}.
+\]
+Then $|H_lu|\le r_{j+1}$ for every row $l$. For a fixed $u\in\mathcal U_{j,k}$, the rows of $X_n$ are independent, so
+\[
+\Pp\bigl(|H_lu|\le r_{j+1}\text{ for all }l\bigr)=\prod_{l=1}^n\Pp\Bigl(\Bigl|\sum_mX_{lm}u_m+(Mu)_l\Bigr|\le
+r_{j+1}\Bigr)\le Q_\xi(u,r_{j+1})^n .
+\]
+Since $u\in\Omega_{j,k}$, $Q_\xi(u,r_{j+1})\le n^{1/8}Q_\xi(u,r_j)\le n^{1/8}n^{-(k-1)/16}=n^{3/16}p_k$. Since
+$r_{j+1}\le r_J\le n^{-1}<\rho_\xi/(2\sqrt n)$ for large $n$, Lemma~\ref{lem:disks} gives $Q_\xi(u,r_{j+1})\le1-m_\xi$.
+Here no conditioning on the size of $\|H\|$ has been made. By the union bound over $\mathcal U_{j,k}$, using the first
+bound for the first part of $|\mathcal U_{j,k}|$ and the second bound for the second part,
+\[
+\Pp\bigl(\{\|Hv\|\le\tau\text{ for some }v\in\Omega_{j,k}\}\cap\{\|H\|\le n^D\}\bigr)\le C_1^nn^{(-1/2+1/16+3/16)n}+
+\exp(o(n))(1-m_\xi)^n .
+\]
+The right side is $C_1^nn^{-n/4}+\exp(o(n))(1-m_\xi)^n$, which is smaller than $n^{-h-1}$ for large $n$.
+
+\emph{Conclusion.} Summing over the $JK_1$ classes and adding~\eqref{eq:norm} and~\eqref{eq:poor},
+\[
+\begin{aligned}
+\Pp(s_n(H)\le n^{-B})&\le\Pp(E_{\rm poor})+\Pp(\|H\|>n^D)\\
+&\quad+\sum_{j,k}\Pp\bigl(\{\exists v\in\Omega_{j,k}:\|Hv\|\le\tau\}\cap\{\|H\|\le n^D\}\bigr)\\
+&\le Cn^{-h-1}
+\end{aligned}
+\]
+for $n\ge n_0$. The constants $B,C,n_0$ depend only on the law of $\xi$, $s_0$, $d$ and $h$, and not on $M$. This proves
+Theorem~\ref{thm:lsv}. \qed
+
+\section{From logarithmic potentials to eigenvalues}\label{sec:herm}
+
+Throughout, $\log0=-\infty$. For a probability measure $\nu$ on $[0,\infty)$ with finite support we write
+$\int\log s\,d\nu(s)\in[-\infty,\infty)$, and $\int_{\{|\log s|>\Gamma\}}|\log s|\,d\nu(s)=+\infty$ if $\nu(\{0\})>0$.
+
+\begin{lemma}\label{lem:UIlog}
+Let $\nu_n$ be random probability measures on $[0,\infty)$ with finite support, and let $\nu$ be a deterministic
+probability measure on $[0,\infty)$. Assume that $\int f\,d\nu_n\to\int f\,d\nu$ in probability for every bounded
+continuous $f$ on $[0,\infty)$, and that for every $\epsilon>0$
+\begin{equation}\label{eq:UIprob}
+\lim_{\Gamma\to\infty}\limsup_{n\to\infty}\Pp\Bigl(\int_{\{|\log s|>\Gamma\}}|\log s|\,d\nu_n(s)>\epsilon\Bigr)=0 .
+\end{equation}
+Then $\int|\log s|\,d\nu(s)<\infty$ and $\int\log s\,d\nu_n(s)\to\int\log s\,d\nu(s)$ in probability.
+\end{lemma}
+
+\begin{proof}
+For $\Gamma>0$ let $f_\Gamma(s)=\max(\min(\log s,\Gamma),-\Gamma)$, a bounded continuous function on $[0,\infty)$ with $f_\Gamma(0)=-\Gamma$, and
+note $|\log s-f_\Gamma(s)|\le|\log s|\mathbf 1\{|\log s|>\Gamma\}$. By~\eqref{eq:UIprob} choose $\Gamma_0$ such that
+$\Pp(\int_{\{|\log s|>\Gamma_0\}}|\log s|\,d\nu_n>1)<1/2$ for all large $n$. On the complement of this event,
+$\int\min(|\log s|,\Gamma')\,d\nu_n\le \Gamma_0+1$ for every $\Gamma'>0$. The left side converges in probability to
+$\int\min(|\log s|,\Gamma')\,d\nu$, so this deterministic limit is at most $\Gamma_0+1$. Let $\Gamma'\to\infty$: $\int|\log
+s|\,d\nu\le \Gamma_0+1$.
+
+Given $\epsilon>0$, choose $\Gamma$ with $\int_{\{|\log s|>\Gamma\}}|\log s|\,d\nu<\epsilon$ and
+$\limsup_n\Pp(\int_{\{|\log s|>\Gamma\}}|\log s|\,d\nu_n>\epsilon)<\epsilon$. Then
+\[
+\Bigl|\int\log s\,d\nu_n-\int\log s\,d\nu\Bigr|\le\Bigl|\int f_\Gamma\,d\nu_n-\int f_\Gamma\,d\nu\Bigr|+\int_{\{|\log
+s|>\Gamma\}}|\log s|\,d\nu_n+\epsilon,
+\]
+so $\limsup_n\Pp(|\int\log s\,d\nu_n-\int\log s\,d\nu|>3\epsilon)\le\epsilon$.
+\end{proof}
+
+\begin{lemma}\label{lem:fixedz}
+For each $n$ let $A_n$ be an $n\times n$ random matrix with independent rows. Assume that there is $b>0$ such that
+almost surely $n^{-b}\le s_n(A_n)\le s_1(A_n)\le n^b$ for all large $n$, and that $-\int\log s\,d\nu_{A_n}(s)\to\ell$ in
+probability for some $\ell\in\mathbb R$. Then $-\int\log s\,d\nu_{A_n}(s)\to\ell$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Let $f_n(s)=\mathbf 1\{n^{-b}\le s\le n^b\}\log s$. It vanishes outside $[n^{-b},n^b]$, and $\|f_n\|_{TV}=4b\log n$: a jump
+of size $b\log n$ at $n^{-b}$, an increase of $2b\log n$, and a jump of size $b\log n$ at $n^b$. Put
+$\ell_n=\mathbb E\int f_n\,d\nu_{A_n}$, which is finite since $|f_n|\le b\log n$. By Lemma~\ref{lem:conc} applied to
+$f_n/(4b\log n)$,
+\[
+\Pp\Bigl(\Bigl|\int f_n\,d\nu_{A_n}-\ell_n\Bigr|\ge\epsilon\Bigr)\le2\exp\Bigl(-\frac{2n\epsilon^2}{16b^2\log^2n}\Bigr),
+\]
+which is summable in $n$ for every $\epsilon>0$. By the Borel--Cantelli lemma, $\int f_n\,d\nu_{A_n}-\ell_n\to0$ almost
+surely; this uses no relation between different $n$. On the event where $n^{-b}\le s_n(A_n)\le s_1(A_n)\le n^b$ we have
+$\int\log s\,d\nu_{A_n}=\int f_n\,d\nu_{A_n}$. So almost surely $\int\log s\,d\nu_{A_n}-\ell_n\to0$. Convergence almost
+surely implies convergence in probability, and $-\int\log s\,d\nu_{A_n}\to\ell$ in probability; hence the deterministic
+sequence $-\ell_n$ converges to $\ell$. Therefore $-\int\log s\,d\nu_{A_n}\to\ell$ almost surely.
+\end{proof}
+
+\begin{lemma}\label{lem:spatial}
+For each $n$ let $A_n$ be an $n\times n$ random matrix. Assume:
+\begin{enumerate}
+\item[(i)] for some $\varsigma>0$, almost surely $\limsup_n\int|\lambda|^\varsigma\,d\mu_{A_n}(\lambda)<\infty$;
+\item[(ii)] there are a Borel function $\mathcal L:\mathbb C\to\mathbb R$ and a Lebesgue null set $N$ such that for every
+$z\notin N$, almost surely $U_{\mu_{A_n}}(z)\to\mathcal L(z)$.
+\end{enumerate}
+Then there is a unique $\mu\in\mathcal P(\mathbb C)$ with $U_\mu=\mathcal L$ almost everywhere, and almost surely
+$\mu_{A_n}$ converges weakly to $\mu$.
+\end{lemma}
+
+\begin{proof}
+Write $U_n(\omega,z)=U_{\mu_{A_n(\omega)}}(z)=-\frac1n\log|\det(A_n(\omega)-zI)|$, which is jointly measurable in
+$(\omega,z)$. The set $E$ of pairs $(\omega,z)$ with $U_n(\omega,z)\to\mathcal L(z)$ is therefore measurable. By~(ii)
+and Tonelli's theorem, $\int\operatorname{Leb}(\{z:(\omega,z)\notin E\})\,d\Pp(\omega)=\int\Pp(\{\omega:(\omega,z)\notin
+E\})\,dz=0$. So there is an event $\Omega_0$ of probability one on which (i) holds and $U_n(\omega,z)\to\mathcal L(z)$
+for almost every $z$. Fix $\omega\in\Omega_0$ and write $\mu_n=\mu_{A_n(\omega)}$, $U_n=U_{\mu_n}$. By~(i) there are
+$n_1$ and $\mathsf M<\infty$ with $\int|\lambda|^\varsigma\,d\mu_n\le \mathsf M$ for $n\ge n_1$. In particular $(\mu_n)$ is tight.
+
+\emph{Step 1: local $L^2$ bounds.} Let $\mathcal K\subset\mathbb C$ be compact, contained in the disk of radius $R_{\mathcal K}$
+around $0$. By the Cauchy--Schwarz inequality, $U_n(z)^2\le\int\log^2|\lambda-z|\,d\mu_n(\lambda)$. By Tonelli's
+theorem, $\int_{\mathcal K}U_n^2\,dz\le\int\Phi(\lambda)\,d\mu_n(\lambda)$ with
+$\Phi(\lambda)=\int_{\mathcal K}\log^2|\lambda-z|\,dz$. Splitting according to $|\lambda-z|\le1$ or $>1$,
+\[
+\Phi(\lambda)\le\int_{|w|\le1}\log^2|w|\,dw+\operatorname{Leb}(\mathcal K)\log^2(|\lambda|+R_{\mathcal K}+1)\le
+C_{\mathcal K}(1+|\lambda|^\varsigma),
+\]
+since $\int_{|w|\le1}\log^2|w|\,dw=2\pi\int_0^1\rho\log^2\rho\,d\rho=\pi/2$. Hence $\int_{\mathcal K}U_n^2\le
+C_{\mathcal K}(1+\mathsf M)$ for $n\ge n_1$. By Fatou's lemma, $\int_{\mathcal K}\mathcal L^2\le C_{\mathcal K}(1+\mathsf M)$.
+
+\emph{Step 2: $U_n\to\mathcal L$ in $L^1(\mathcal K)$.} For $T>0$,
+\[
+\int_{\mathcal K}|U_n-\mathcal L|\le\int_{\mathcal K}\min(|U_n-\mathcal L|,T)+\frac1T\int_{\mathcal K}|U_n-\mathcal
+L|^2 .
+\]
+The first term tends to $0$ by dominated convergence, and the second is at most $4C_{\mathcal K}(1+\mathsf M)/T$.
+
+\emph{Step 3: limit points.} Let $\mu'$ be the weak limit of a subsequence $(\mu_{n_k})$. By lower semicontinuity,
+$\int|\lambda|^\varsigma\,d\mu'\le \mathsf M$, so $\mu'\in\mathcal P(\mathbb C)$. Let $\phi$ be smooth with compact support $\mathcal
+K$ and put $\Psi(\lambda)=\int\phi(z)\log|\lambda-z|\,dz$. By Step~1 and Fubini's theorem, $\int\phi U_n\,dz=-\int\Psi\,
+d\mu_n$, and likewise for $\mu'$. The function $\Psi$ is continuous: if $\lambda_m\to\lambda$, then
+$\log|\lambda_m-z|\to\log|\lambda-z|$ for $z\ne\lambda$, and these functions are bounded in $L^2(\mathcal K)$ by the
+bound on $\Phi$, so the integrals converge. For $|\lambda|\ge R_{\mathcal K}+1$ we have $1\le|\lambda-z|\le|\lambda|+R_{\mathcal K}$ on
+$\mathcal K$, so $|\Psi(\lambda)|\le\|\phi\|_1\log(|\lambda|+R_{\mathcal K})$. Hence $|\Psi|/(1+|\lambda|^\varsigma)\to0$ as
+$|\lambda|\to\infty$. With $\Psi_T=\max(\min(\Psi,T),-T)$,
+\[
+\sup_{n\ge n_1}\int|\Psi-\Psi_T|\,d\mu_n\le\sup_{\{|\Psi|>T\}}\frac{|\Psi|}{1+|\lambda|^\varsigma}\,(1+\mathsf M)\to0\quad(T\to\infty),
+\]
+and the same holds for $\mu'$. Since $\Psi_T$ is bounded and continuous, $\int\Psi\,d\mu_{n_k}\to\int\Psi\,d\mu'$. By
+Step~2, $\int\phi U_{n_k}\to\int\phi\mathcal L$. Hence $\int\phi\,U_{\mu'}\,dz=\int\phi\mathcal L\,dz$ for every such
+$\phi$. Both functions are locally integrable, so $U_{\mu'}=\mathcal L$ almost everywhere.
+
+\emph{Step 4: conclusion.} By Lemma~\ref{lem:unicity} there is at most one $\mu\in\mathcal P(\mathbb C)$ with
+$U_\mu=\mathcal L$ almost everywhere, and by Step~3 (applied to any $\omega\in\Omega_0$) there is one. For each
+$\omega\in\Omega_0$, every subsequence of $(\mu_n)$ has, by tightness and Prohorov's theorem, a further subsequence that
+converges weakly, and by Step~3 its limit is $\mu$. Hence $\mu_n\to\mu$ weakly for every $\omega\in\Omega_0$.
+\end{proof}
+
+\section{Small singular values under regular variation}\label{sec:small}
+
+Throughout this section $\xi$ satisfies~\eqref{eq:RV} with $0<\alpha<2$, and $a_n>0$ is a sequence with
+$np(a_n)\to1$. No angular condition is used. We use Lemma~\ref{lem:RV} throughout. By Lemma~\ref{lem:RV}(f),
+$n^{1/(2\alpha)}\le a_n\le n^{3/(2\alpha)}$ for large $n$. Fix the exponents
+\[
+K=\frac4\alpha,\qquad\gamma=\frac1{64},\qquad\eta=\frac1{8\alpha}.
+\]
+Then $K\gamma=1/(16\alpha)<\eta$, $K\alpha/2=2$ and $2\alpha\eta=1/4$.
+
+\subsection{Distance from a row to a subspace}
+Let $\xi_1,\dots,\xi_n$ be independent copies of $\xi$, let $v\in\mathbb C^n$ be deterministic, and put
+$R=(\xi_1,\dots,\xi_n)+v$. Let $W\subset\mathbb C^n$ be a deterministic subspace of codimension $m$. Fix
+$\rho_0>0$ with $m_0:=\Pp(|\xi|\le\rho_0)>0$. By Lemma~\ref{lem:RV}(a) there is $t_1$ with $p(t/2)-p(t)\ge
+c'p(t)$ for $t\ge t_1$, where $c'=(2^\alpha-1)/2$. Put $t_*=\max(4\rho_0,t_1,y_0)$ and $c_2=m_0c'/16$.
+
+\begin{lemma}\label{lem:disttail}
+Put $c_3=c_2/128$, $c_4=(\log4-1)/4$ and $M_0=648/c_2$. For all $n$, $v$ and $W$ with $m\ge4$, and all $t\ge t_*$
+with $np(t)\le m/16$ and $mp(t)\ge M_0$,
+\[
+\Pp\bigl(\operatorname{dist}(R,W)\le t\bigr)\le e^{-c_4m}+4e^{-c_3mp(t)}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Few large entries.} Let $S=\{j:|\xi_j|>t\}$. Then $|S|$ is binomial with mean $\mu=np(t)\le m/16$. Put
+$k_0=m/4$. If $\mu=0$ then $|S|=0$ almost surely. Otherwise let $\lambda=\log(k_0/\mu)>0$; Markov's inequality gives
+\[
+\Pp(|S|\ge k_0)\le e^{-\lambda k_0}\mathbb Ee^{\lambda|S|}\le e^{-\lambda k_0}e^{\mu(e^\lambda-1)}\le(e\mu/k_0)^{k_0}
+\le(e/4)^{m/4}=e^{-c_4m}.
+\]
+
+\emph{Conditioning.} Fix $S_0\subseteq\{1,\dots,n\}$ with $|S_0|<m/4$ and $\Pp(S=S_0)>0$, and condition on $S=S_0$.
+Let $\mathcal I$ be the complement of $S_0$. Conditionally, the entries $\xi_j$, $j\in\mathcal I$, are independent,
+each with the law of $Y_t=(\xi\mid|\xi|\le t)$. Let $\pi$ be the coordinate projection of $\mathbb C^n$ onto
+$\mathbb C^{\mathcal I}$, and let $\mathbf Y=(\xi_j)_{j\in\mathcal I}$. Since $\pi$ is a contraction,
+$\operatorname{dist}(R,W)\ge\operatorname{dist}(\pi R,\pi W)$. Let $W'=\operatorname{span}(\pi W,\pi v+\mathbb
+E\mathbf Y)$, where $\mathbb E\mathbf Y$ is the conditional mean. Then $\dim W'\le n-m+1$. Let $P$ be the orthogonal
+projection of $\mathbb C^{\mathcal I}$ onto the orthogonal complement of $W'$. Its rank is at least
+$|\mathcal I|-(n-m+1)\ge3m/4-1\ge m/2$. Since $\pi R=\mathbf Y+\pi v$ and $P(\pi v+\mathbb E\mathbf Y)=0$,
+\[
+\operatorname{dist}(R,W)\ge\operatorname{dist}(\pi R,W')=\|P(\mathbf Y-\mathbb E\mathbf Y)\|=:F(\mathbf Y).
+\]
+
+\emph{Second moment.} Let $\sigma_t^2=\mathbb E|Y_t-\mathbb EY_t|^2$. The coordinates of $\mathbf Y-\mathbb E\mathbf Y$
+are independent and centered, so $\mathbb E[\overline{(\mathbf Y-\mathbb E\mathbf Y)_j}(\mathbf Y-\mathbb E\mathbf Y)_k]
+=\sigma_t^2\mathbf 1\{j=k\}$, and since $P$ is a Hermitian projection,
+\[
+\mathbb EF^2=\sum_{j,k}P_{jk}\,\mathbb E\bigl[\overline{(\mathbf Y-\mathbb E\mathbf Y)_j}(\mathbf Y-\mathbb E\mathbf
+Y)_k\bigr]=\operatorname{tr}(P)\,\sigma_t^2\ge\frac m2\sigma_t^2 .
+\]
+Let $Y,Y'$ be independent copies of $Y_t$, so $\sigma_t^2=\frac12\mathbb E|Y-Y'|^2$. Since $t\ge4\rho_0$, if
+$|Y|\le\rho_0$ and $|Y'|>t/2$ then $|Y-Y'|\ge t/2-\rho_0\ge t/4$. Moreover $\Pp(|Y_t|\le\rho_0)\ge m_0$ and
+$\Pp(|Y_t|>t/2)\ge p(t/2)-p(t)\ge c'p(t)$. Using also the symmetric event,
+\[
+\sigma_t^2\ge\frac12\cdot2\cdot\frac{t^2}{16}m_0c'p(t)=c_2t^2p(t).
+\]
+Hence $\mathbb EF^2\ge\frac12c_2\,m\,t^2p(t)$. Put $\Lambda=(c_2mp(t)/2)^{1/2}$, so $(\mathbb EF^2)^{1/2}\ge\Lambda t$.
+
+\emph{Concentration.} The function $F$ is convex and $1$-Lipschitz on $\mathbb C^{\mathcal I}$, and conditionally the
+coordinates of $\mathbf Y$ are independent and identically distributed in the closed disk of radius $t$. Let $M_F$ be a
+conditional median of $F$. By Lemma~\ref{lem:talagrand},
+\[
+\mathbb E(F-M_F)^2=\int_0^\infty2x\Pp(|F-M_F|\ge x)\,dx\le\int_0^\infty8xe^{-x^2/(16t^2)}\,dx=64t^2 .
+\]
+By the triangle inequality in $L^2$, $(\mathbb EF^2)^{1/2}\le8t+M_F$, so $M_F\ge(\Lambda-8)t$. Since $mp(t)\ge
+M_0=648/c_2$, we have $\Lambda\ge18$, so $M_F-t\ge(\Lambda-9)t\ge\Lambda t/2$. By Lemma~\ref{lem:talagrand} again,
+\[
+\Pp(F\le t)\le\Pp(|F-M_F|\ge\Lambda t/2)\le4e^{-\Lambda^2/64}=4e^{-c_3mp(t)} .
+\]
+This holds conditionally on $S=S_0$ for every such $S_0$. Adding the probability of $|S|\ge m/4$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:capped}
+For every $B_0>0$ there are $C<\infty$ and $n_0$ such that for $n\ge n_0$, all deterministic $v\in\mathbb C^n$ and
+all deterministic subspaces $W$ of codimension $m\ge n^{1-\gamma}$,
+\[
+\mathbb E\min\bigl\{\operatorname{dist}(R,W)^{-2},n^{2B_0}\bigr\}\le Ca_n^{-2}(m/n)^{-2K}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\mathsf u=m/n\in[n^{-\gamma},1]$ and $\delta=\delta_\alpha$.
+
+\emph{Two-sided tail bounds.} Let $y_0\le t\le a_n$ and $\lambda=a_n/t\ge1$. By Lemma~\ref{lem:RV}(b) with $y=t$,
+$C_*^{-1}\lambda^{\alpha-\delta}p(a_n)\le p(t)\le c_*^{-1}\lambda^{\alpha+\delta}p(a_n)$. For large $n$,
+$1/(2n)\le p(a_n)\le2/n$. Since $\alpha/2\le\alpha-\delta$ and $\alpha+\delta\le2\alpha$,
+\begin{equation}\label{eq:potter}
+c_5(a_n/t)^{\alpha/2}\le np(t)\le C_5(a_n/t)^{2\alpha}\qquad(y_0\le t\le a_n),
+\end{equation}
+with $c_5=1/(2C_*)$ and $C_5=2/c_*$.
+
+\emph{The levels.} Let $c_0\in(0,1]$ be so small that $c_5c_0^{-\alpha/2}\ge M_0$. Put $t_j=c_0a_n\mathsf u^K2^{-j}$ for
+$j\ge0$, and let $j_*$ be the largest $j$ with $t_j\ge a_nn^{-\eta}$. Since $t_0\ge c_0a_nn^{-K\gamma}$ and
+$K\gamma<\eta$, we have $j_*\ge0$ for large $n$. For $0\le j\le j_*$, $t_j\in[a_nn^{-\eta},a_n]$ and $t_j\ge
+a_nn^{-\eta}\ge n^{1/(2\alpha)-\eta}\to\infty$, so $t_j\ge t_*$ for large $n$. By~\eqref{eq:potter},
+\[
+np(t_j)\le C_5n^{2\alpha\eta}=C_5n^{1/4}\le m/16
+\]
+for large $n$, because $m\ge n^{63/64}$. Also, since $K\alpha/2=2$ and $\mathsf u\le1$,
+\[
+mp(t_j)=\mathsf u\,np(t_j)\ge c_5\mathsf u\,(c_0^{-1}\mathsf u^{-K}2^j)^{\alpha/2}=c_5c_0^{-\alpha/2}\mathsf
+u^{-1}2^{j\alpha/2}\ge M_02^{j\alpha/2}.
+\]
+So Lemma~\ref{lem:disttail} applies at every level $t_j$, $0\le j\le j_*$, and gives
+\begin{equation}\label{eq:level}
+\Pp(\operatorname{dist}(R,W)\le t_j)\le e^{-c_4m}+4\exp(-c_3M_02^{j\alpha/2}).
+\end{equation}
+Since $t_{j_*+1}=t_{j_*}/2<a_nn^{-\eta}$, we have $2^{j_*}=t_0/t_{j_*}>\frac{c_0}2\mathsf u^Kn^\eta\ge\frac{c_0}2n^{\eta-K\gamma}=
+\frac{c_0}2n^{1/(16\alpha)}$, and so $2^{j_*\alpha/2}\ge(c_0/2)^{\alpha/2}n^{1/32}$. Also $2^{j_*}\le t_0/(a_nn^{-\eta})\le
+n^\eta$.
+
+\emph{Splitting the expectation.} Write $\Delta=\operatorname{dist}(R,W)$ and $f(x)=\min(x^{-2},n^{2B_0})$. On
+$\{\Delta>t_0\}$, $f(\Delta)\le t_0^{-2}$. On $\{t_{j+1}<\Delta\le t_j\}$, $0\le j<j_*$, $f(\Delta)\le
+t_{j+1}^{-2}=4^{j+1}t_0^{-2}$. On $\{\Delta\le t_{j_*}\}$, $f(\Delta)\le n^{2B_0}$. By~\eqref{eq:level},
+\[
+\begin{aligned}
+\mathbb Ef(\Delta)&\le t_0^{-2}\Bigl(1+\sum_{j\ge0}4^{j+2}e^{-c_3M_02^{j\alpha/2}}+e^{-c_4m}\sum_{0\le j<j_*}4^{j+1}\Bigr)\\
+&\quad+n^{2B_0}\Bigl(e^{-c_4m}+4\exp\bigl(-c_3M_0(c_0/2)^{\alpha/2}n^{1/32}\bigr)\Bigr).
+\end{aligned}
+\]
+The first series converges. The second sum is at most $4^{j_*+1}/3\le\frac43n^{2\eta}$, and since $m\ge n^{63/64}$, the
+term $e^{-c_4m}\sum_{j<j_*}4^{j+1}$ is at most $1$ for large $n$. Since $t_0\le a_n\le n^{3/(2\alpha)}$, we have
+$t_0^{-2}\ge n^{-3/\alpha}$, and the last term is at most $t_0^{-2}$ for large $n$. Hence $\mathbb Ef(\Delta)\le
+Ct_0^{-2}=Cc_0^{-2}a_n^{-2}\mathsf u^{-2K}$.
+\end{proof}
+
+The cap $n^{2B_0}$ cannot be removed: if $\xi$ has an atom at $0$, then $\operatorname{dist}(R,W)=0$ with positive
+probability for $v=0$ and every $W$.
+
+\subsection{Intermediate singular values}
+Fix $z\in\mathbb C$ and put $H=X_n-a_nzI$ (unscaled) and $s_j=s_j(a_n^{-1}H)=s_j(a_n^{-1}X_n-zI)$. By
+Lemma~\ref{lem:RV}(c), $\xi$ is not constant and $\mathbb E|\xi|^{\alpha/2}<\infty$, and for large $n$,
+$\|a_nzI\|\le n^{3/(2\alpha)+1}$. So Theorem~\ref{thm:lsv} applies with $s_0=\alpha/2$, $h=2$ and the norm exponent
+$3/(2\alpha)+1$. Let $B_0$ be the resulting exponent and $\mathcal G=\{s_n(H)\ge n^{-B_0}\}$, so
+$\Pp(\mathcal G^c)=O(n^{-2})$.
+
+\begin{lemma}\label{lem:intermediate}
+There are $C<\infty$ and $n_0$ such that for $n\ge n_0$ and $4n^{1-\gamma}\le i\le n-1$,
+\[
+\mathbb E\bigl[s_{n-i}^{-2}\mathbf 1_{\mathcal G}\bigr]\le C(n/i)^{2K+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $k=n-\lfloor i/2\rfloor$ and let $H_{(k)}$ be the $k\times n$ matrix of the first $k$ rows $H_1,\dots,H_k$ of $H$.
+For $j\le k$ let $W_j=\operatorname{span}\{H_l:l\le k,\,l\ne j\}$ and $\Delta_j=\operatorname{dist}(H_j,W_j)$.
+
+On $\mathcal G$ the matrix $H$ is invertible, so $H_{(k)}$ has rank $k$. Also, on $\mathcal G$,
+$\Delta_j\ge\operatorname{dist}(H_j,\operatorname{span}\{H_l:l\ne j\})\ge s_n(H)\ge n^{-B_0}$ by
+Lemma~\ref{lem:facts}(b). By Lemma~\ref{lem:facts}(d), $s_l(H_{(k)})\le s_l(H)$ for $l\le k$. Since $n-i\le k$, each
+index $l$ with $n-i\le l\le k$ satisfies $s_l(H_{(k)})\le s_l(H)\le s_{n-i}(H)$; there are $k-(n-i)+1\ge i/2$ such
+indices. By Lemma~\ref{lem:facts}(c), on $\mathcal G$,
+\[
+\frac i2\,s_{n-i}(H)^{-2}\le\sum_{l=n-i}^ks_l(H_{(k)})^{-2}\le\sum_{j=1}^k\Delta_j^{-2}=\sum_{j=1}^k\min(\Delta_j^{-2},n^{2B_0}).
+\]
+The right side has no indicator. Since $s_{n-i}=s_{n-i}(H)/a_n$, taking expectations gives
+\[
+\mathbb E\bigl[s_{n-i}^{-2}\mathbf 1_{\mathcal G}\bigr]\le\frac2ia_n^2\sum_{j=1}^k\mathbb E\min(\Delta_j^{-2},n^{2B_0}).
+\]
+The row $H_j=(X_{j1},\dots,X_{jn})-a_nze_j$ is independent of $W_j$, where $e_j$ is the $j$-th unit vector, and $W_j$
+has codimension at least $n-(k-1)=\lfloor i/2\rfloor+1\ge i/2\ge2n^{1-\gamma}$. Conditionally on the rows $H_l$,
+$l\ne j$, Lemma~\ref{lem:capped} with $v=-a_nze_j$ gives $\mathbb E[\min(\Delta_j^{-2},n^{2B_0})\mid H_l,l\ne j]\le
+Ca_n^{-2}(i/(2n))^{-2K}$; the bound of Lemma~\ref{lem:capped} decreases in $m$. Since $k\le n$,
+\[
+\mathbb E\bigl[s_{n-i}^{-2}\mathbf 1_{\mathcal G}\bigr]\le\frac2i\,n\,C\Bigl(\frac{2n}i\Bigr)^{2K}=2^{2K+1}C\Bigl(\frac ni\Bigr)^{2K+1}.
+\]
+Conditioning on $\mathcal G$ instead would destroy the independence of $H_j$ and $W_j$; this is why the cap is used.
+\end{proof}
+
+\begin{lemma}\label{lem:UIzero}
+Let $\nu_n=\nu_{a_n^{-1}X_n-zI}$. For every $\epsilon>0$,
+$\lim_{\delta\downarrow0}\limsup_n\Pp\bigl(\int_{\{s<\delta\}}|\log s|\,d\nu_n(s)>\epsilon\bigr)=0$.
+\end{lemma}
+
+\begin{proof}
+Since $\Pp(\mathcal G^c)\to0$, by Markov's inequality it suffices to show
+\[
+\lim_{\delta\downarrow0}\limsup_n\mathbb E\Bigl[\mathbf 1_{\mathcal G}\int_{\{s<\delta\}}|\log s|\,d\nu_n\Bigr]=0 .
+\]
+Let $0<\delta<e^{-1/2}$ and $0<\varrho<1$. Split the indices $i=n-l$ of $s_l$ into three ranges.
+
+\emph{(a) $0\le i<4n^{1-\gamma}$.} On $\mathcal G$, $s_{n-i}\ge s_n(H)/a_n\ge n^{-B_0-3/(2\alpha)}$, so
+$|\log s_{n-i}|\mathbf 1\{s_{n-i}<\delta\}\le(B_0+3/(2\alpha))\log n$. These indices contribute at most
+$\frac1n4n^{1-\gamma}(B_0+3/(2\alpha))\log n\to0$.
+
+\emph{(b) $4n^{1-\gamma}\le i\le\varrho n$.} For $0<x<1$, $|\log x|=\frac12\log x^{-2}$. On $\mathcal G$ and when
+$s_{n-i}<1$, $|\log s_{n-i}|\le\frac12\log(1+s_{n-i}^{-2}\mathbf 1_{\mathcal G})$, and the right side is nonnegative
+everywhere. By Jensen's inequality and Lemma~\ref{lem:intermediate},
+$\mathbb E[\mathbf 1_{\mathcal G}|\log s_{n-i}|\mathbf 1\{s_{n-i}<\delta\}]\le\frac12\log(1+C(n/i)^{2K+1})$. The function
+$g(x)=\frac12\log(1+Cx^{-2K-1})$ decreases on $(0,1]$, so
+\[
+\frac1n\sum_{1\le i\le\varrho n}g(i/n)\le\int_0^\varrho g(x)\,dx\le\int_0^\varrho\Bigl(\tfrac12\log(1+C)+(K+1)|\log
+x|\Bigr)dx=O\bigl(\varrho(1+|\log\varrho|)\bigr),
+\]
+using $1+Cx^{-2K-1}\le(1+C)x^{-2K-1}$ for $x\le1$.
+
+\emph{(c) $\varrho n<i\le n-1$.} The function $x\mapsto x^2|\log x|$ increases on $(0,e^{-1/2})$, so $|\log s|\mathbf
+1\{s<\delta\}\le s^{-2}\delta^2|\log\delta|$ for $s>0$. By Lemma~\ref{lem:intermediate}, each such $i$ contributes
+at most $\delta^2|\log\delta|\,C\varrho^{-2K-1}$, and their average over $i$ is bounded by the same quantity.
+
+Altogether $\limsup_n\mathbb E[\mathbf 1_{\mathcal G}\int_{\{s<\delta\}}|\log s|\,d\nu_n]\le
+C'\varrho(1+|\log\varrho|)+C\delta^2|\log\delta|\varrho^{-2K-1}$. Let $\delta\downarrow0$ and then $\varrho\downarrow0$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:H1}}\label{sec:proofs}
+
+Both proofs use the following statement. It needs only regular variation and the convergence in probability of the
+singular value distributions.
+
+\begin{proposition}\label{prop:common}
+Let $\xi$ satisfy~\eqref{eq:RV} with $0<\alpha<2$, let $a_n>0$ satisfy $np(a_n)\to1$, and put $A_n=a_n^{-1}X_n$.
+Assume that for every $z\in\mathbb C$ there is a deterministic probability measure $\nu_z$ on $[0,\infty)$ such that
+$\int f\,d\nu_{A_n-zI}\to\int f\,d\nu_z$ in probability for every bounded continuous $f$ on $[0,\infty)$. Then:
+\begin{enumerate}
+\item[(i)] for every $z$, $\int|\log s|\,d\nu_z(s)<\infty$, and with $\mathcal L(z)=-\int\log s\,d\nu_z(s)$, almost
+surely $U_{\mu_{A_n}}(z)\to\mathcal L(z)$;
+\item[(ii)] $\mathcal L$ is Borel, and almost surely $\mu_{A_n}$ converges weakly to the unique $\mu\in\mathcal
+P(\mathbb C)$ with $U_\mu=\mathcal L$ almost everywhere.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix $z$ and let $\nu_n=\nu_{A_n-zI}$.
+
+\emph{Step 1: convergence in probability.} We check~\eqref{eq:UIprob}. For small values this is
+Lemma~\ref{lem:UIzero} with $\delta=e^{-\Gamma}$. For large values, let $\varsigma=\alpha/8$ and $\Gamma\ge1/\varsigma$.
+The function $\log s/s^\varsigma$ decreases for $s\ge e^{1/\varsigma}$, so by Lemma~\ref{lem:moment}
+\[
+\int_{\{s>e^{\Gamma}\}}\log s\,d\nu_n\le\Gamma e^{-\varsigma\Gamma}\int s^\varsigma\,d\nu_n\le\Gamma
+e^{-\varsigma\Gamma}(Z_n+|z|^\varsigma).
+\]
+By Markov's inequality and $\sup_n\mathbb EZ_n<\infty$, the probability that this exceeds $\epsilon$ tends to $0$ as
+$\Gamma\to\infty$, uniformly in $n$. By Lemma~\ref{lem:UIlog} and Lemma~\ref{lem:facts}(f), $\log$ is
+$\nu_z$-integrable and $U_{\mu_{A_n}}(z)=-\int\log s\,d\nu_n(s)\to\mathcal L(z)$ in probability.
+
+\emph{Step 2: extreme singular values.} Let $B_0$ be the exponent of Section~\ref{sec:small}, given by
+Theorem~\ref{thm:lsv} with $s_0=\alpha/2$, $h=2$ and norm exponent $3/(2\alpha)+1$; it does not depend on $z$.
+Since $\Pp(s_n(X_n-a_nzI)\le n^{-B_0})=O(n^{-2})$, the Borel--Cantelli lemma gives almost surely
+$s_n(A_n-zI)=s_n(X_n-a_nzI)/a_n\ge n^{-B_0-3/(2\alpha)}$ for large $n$. Let $u_1=8/\alpha$. As
+in~\eqref{eq:norm}, $\Pp(\|X_n\|>n^{1+u_1})\le n^{2-u_1\alpha/2}\mathbb E|\xi|^{\alpha/2}=O(n^{-2})$, so almost surely
+$s_1(A_n-zI)\le\|X_n\|/a_n+|z|\le n^{2+u_1}$ for large $n$, because $a_n\ge1$ for large $n$. Put
+$b=\max(B_0+3/(2\alpha),2+u_1)$, which does not depend on $z$.
+
+\emph{Step 3: almost sure convergence at each $z$.} The rows of $A_n-zI$ are independent. By Steps~1 and~2 and
+Lemma~\ref{lem:fixedz}, $U_{\mu_{A_n}}(z)\to\mathcal L(z)$ almost surely. This proves~(i).
+
+\emph{Step 4: eigenvalue distributions.} The proof of Lemma~\ref{lem:fixedz} shows that
+$\mathcal L(z)=-\lim_n\mathbb E\int f_n\,d\nu_{A_n-zI}$ for every $z$, with functions $f_n$ that depend only on $b$, hence
+not on $z$. Each $z\mapsto\mathbb E\int f_n\,d\nu_{A_n-zI}$ is Borel by Fubini's theorem, so $\mathcal L$ is Borel. By
+Lemma~\ref{lem:moment}, almost surely $\limsup_n\int|\lambda|^\varsigma\,d\mu_{A_n}<\infty$. Lemma~\ref{lem:spatial}
+gives~(ii).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Condition~\eqref{eq:tail1} implies~\eqref{eq:RV}, and $a_n=n^{1/\alpha}$ satisfies $np(a_n)\to1$ (see the remark after
+Lemma~\ref{lem:RV}). Put $A_n=n^{-1/\alpha}X_n$. By~\cite[Theorem~6.3]{BC}, for every $z$ there is a probability measure
+$\nu_{\alpha,z}$ on $[0,\infty)$ such that $\nu_{A_n-zI}\to\nu_{\alpha,z}$ weakly almost surely, for the blocks of an
+infinite array. Convergence in probability depends only on the law of $A_n$ for each $n$, so the hypothesis of
+Proposition~\ref{prop:common} holds with $\nu_z=\nu_{\alpha,z}$ for every coupling of the matrices. By
+Proposition~\ref{prop:common}, almost surely $\mu_{A_n}$ converges weakly to a deterministic $\mu\in\mathcal
+P(\mathbb C)$. Almost sure weak convergence implies weak convergence in probability, and $\mu_{A_n}\to\mu_\alpha$ weakly
+in probability by~\cite[Theorem~6.2]{BC}. So $\int f\,d\mu=\int f\,d\mu_\alpha$ for every bounded continuous $f$, and
+$\mu=\mu_\alpha$. \qed
+
+\begin{remark}
+The proof uses~\cite{BC} only through the convergence of the singular value distributions~\cite[Theorem~6.3]{BC} and
+through the convergence in probability of~\cite[Theorem~6.2]{BC}, to identify $\mu$ with $\mu_\alpha$; when the angular
+limit holds for every Borel set, Theorem~\ref{thm:H1} gives the result without this. The uniform integrability of
+$\log$ comes from
+Lemmas~\ref{lem:moment} and~\ref{lem:UIzero}. It follows the reduction of~\cite[Section~6.6]{BC}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:H1}}
+Hypothesis (H1) of~\cite[Section~1.1]{BCC} reads: there are a slowly varying function $L$ (that is,
+$L(xt)/L(t)\to1$ as $t\to\infty$ for every $x>0$) and $\alpha\in(0,2)$ such that $\Pp(|\xi|\ge t)=L(t)t^{-\alpha}$ for
+every $t\ge1$, and there is a probability measure $\theta$ on the unit circle such that
+$\Pp(\xi/|\xi|\in\mathcal D\mid|\xi|\ge t)\to\theta(\mathcal D)$ as $t\to\infty$ for every Borel set $\mathcal D$ of
+the circle. It implies~\eqref{eq:RV}.
+
+\emph{Step 1: the normalization of~\cite{BCC}.} Let $a_n^*$ be as in Lemma~\ref{lem:RV}(g); this is the sequence
+$a_n$ of~\cite[Section~1.1]{BCC}, and $np(a_n^*)\to1$. We first prove the theorem for $a_n=a_n^*$, and write
+$A_n=(a_n^*)^{-1}X_n$.
+
+\emph{Step 2: the limit exists.} By~\cite[Theorem~1.1]{BCC}, for every $z$ and for the blocks of an infinite array,
+$\nu_{A_n-zI}$ converges almost surely to a probability measure $\nu_{\alpha,z}$ on $[0,\infty)$ that depends only on
+$\alpha$ and $z$. As in the proof of Theorem~\ref{thm:main}, the hypothesis of Proposition~\ref{prop:common} holds with
+$\nu_z=\nu_{\alpha,z}$ for every coupling. So almost surely $\mu_{A_n}$ converges weakly to the unique
+$\mu\in\mathcal P(\mathbb C)$ with $U_\mu=\mathcal L$ almost everywhere, where $\mathcal L(z)=-\int\log
+s\,d\nu_{\alpha,z}(s)$. The function $\mathcal L$, and hence $\mu$, depends only on $\alpha$.
+
+\emph{Step 3: identification.} Let $\xi_0=\varepsilon W^{-1/\alpha}$ with $\varepsilon$ a fair random sign and $W$
+uniform on $(0,1)$, independent. This law satisfies (H1), (H2) and (H3)~\cite[Section~1.1]{BCC}. Here
+$\Pp(|\xi_0|\ge t)=t^{-\alpha}$ for $t\ge1$, so $a_n^*=n^{1/\alpha}$. For the blocks of an infinite array of copies of
+$\xi_0$, \cite[Theorem~1.2]{BCC} gives almost sure weak convergence to $\mu_\alpha$, and Step~2 gives almost sure weak
+convergence to the measure $\mu$ determined by the same function $\mathcal L$. So $\mu=\mu_\alpha$, and this proves the
+theorem for $a_n=a_n^*$.
+
+\emph{Step 4: other normalizations.} Let $np(a_n)\to1$. By Lemma~\ref{lem:RV}(f), $c_n=a_n^*/a_n\to1$. The measure
+$\mu_{a_n^{-1}X_n}$ is the image of $\mu_{A_n}$ under $\lambda\mapsto c_n\lambda$. Fix $\omega$ in the event of
+probability one where $\mu_{A_n}\to\mu_\alpha$. For a bounded Lipschitz function $f$ with Lipschitz constant $\ell_f$,
+\[
+\Bigl|\int f(c_n\lambda)\,d\mu_{A_n}-\int f(\lambda)\,d\mu_{A_n}\Bigr|\le\int\min\bigl(2\|f\|_\infty,\ell_f|c_n-1|
+|\lambda|\bigr)\,d\mu_{A_n}(\lambda)\to0
+\]
+by tightness of $(\mu_{A_n})$. Since bounded Lipschitz functions determine weak convergence, $\mu_{a_n^{-1}X_n}\to
+\mu_\alpha$ weakly. \qed
+
+\section{The scale}\label{sec:scale}
+
+\begin{proof}[Proof of the claims of Remark~\ref{prop:scale}]
+For $t\ge1$, $\Pp(|Y|\ge t)=\Pp(U\le t^{-\alpha})=t^{-\alpha}$, and $\Pp(|Y|\ge t)=1$ for $t\le1$. So $Y$
+satisfies~\eqref{eq:tail1}, and (H1) holds with $L\equiv1$ and $\theta$ the uniform law on $\{-1,1\}$, since
+$Y/|Y|=\varepsilon$ is independent of $|Y|$. The variable $|Y|$ has density $\alpha t^{-\alpha-1}\mathbf 1\{t\ge1\}\le
+\alpha$, so $Y$ has a density on $\mathbb R$ bounded by $\alpha/2$; this is (H3), and (H2) holds with $c=1$. For $2Y$,
+$\Pp(|2Y|\ge t)=L_2(t)t^{-\alpha}$ for $t\ge1$ with $L_2(t)=t^\alpha$ for $1\le t\le2$ and $L_2(t)=2^\alpha$ for
+$t\ge2$. The function $L_2$ is eventually constant, hence slowly varying, and $2Y/|2Y|=\varepsilon$. So $2Y$ satisfies
+(H1), (H2) with $c=2^\alpha$, and (H3) with density bound $\alpha/4$.
+
+Let the entries of $X_n$ be distributed as $2Y$. For $a\ge2$, $n\Pp(|2Y|\ge a)=n(a/2)^{-\alpha}$, which is at most
+$1$ exactly when $a\ge2n^{1/\alpha}$, and $n\Pp(|2Y|\ge a)=n$ for $a<2$. So the sequence
+$a_n^*=\inf\{a>0:n\Pp(|2Y|\ge a)\le1\}$ of~\cite[Section~1.1]{BCC} is $a_n^*=2n^{1/\alpha}$. Since $2Y$ satisfies (H1),
+(H2) and (H3), \cite[Theorem~1.2]{BCC} gives, for the blocks of an infinite array, almost surely
+$\mu_{(2n^{1/\alpha})^{-1}X_n}\to\mu_\alpha$ weakly. For an arbitrary coupling of the matrices the same follows from
+Theorem~\ref{thm:H1} with $a_n=2n^{1/\alpha}$, since $n\Pp(|2Y|>2n^{1/\alpha})=n\Pp(|Y|>n^{1/\alpha})=1$. The measure $\mu_{n^{-1/\alpha}X_n}$ is the image of
+$\mu_{(2n^{1/\alpha})^{-1}X_n}$ under the continuous map $\lambda\mapsto2\lambda$, so it converges weakly to the image
+$\mu_\alpha'$ of $\mu_\alpha$ under this map.
+
+Suppose $\mu_\alpha'=\mu_\alpha$. For a closed disk $D_\rho$ of radius $\rho$ around $0$,
+$\mu_\alpha(D_{2\rho})=\mu_\alpha'(D_{2\rho})=\mu_\alpha(D_\rho)$. By induction $\mu_\alpha(D_{2^k\rho})=
+\mu_\alpha(D_\rho)$ for all integers $k$. Letting $k\to\infty$ gives $\mu_\alpha(D_\rho)=1$, and letting
+$k\to-\infty$ gives $\mu_\alpha(\{0\})=\mu_\alpha(D_\rho)=1$. But $\mu_\alpha$ has a continuous
+density~\cite[Theorem~1.3]{BCC}, so $\mu_\alpha(\{0\})=0$. Hence $\mu_\alpha'\ne\mu_\alpha$.
+\end{proof}
+
+The remark does not contradict~\cite{BC}: there the tail constant in~\eqref{eq:tail1} is $1$. For entries in
+the domain of attraction with a general radial tail, the natural normalization is the quantile $a_n$ of
+Theorem~\ref{thm:H1}.
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{check\_ingredients.py} in the repository
+\url{https://github.com/yspennstate/heavy-tailed-circular-law-almost-sure} tests three finite ingredients of the
+proofs. It tests Step~1 of Lemma~\ref{lem:fourier}, $|\varphi_\xi(t)|\le1-\frac{q^2}2(1-|\varphi_Y(t)|^2)$, for a
+complex lattice law with a large atom at $0$ and a rare distant atom, at $20\,000$ random frequencies. It computes, in
+exact rational arithmetic, the identity $((AA^*)^{-1})_{ii}=\operatorname{dist}(R_i,R_{-i})^{-2}$ behind
+Lemma~\ref{lem:facts}(c) for $50$ random integer $4\times6$ matrices, by Gram--Schmidt projection and by cofactors
+of the Gram matrix. It checks the exponent relations $K\gamma<\eta<1/\alpha$, $1-K\alpha/2=-1$ and
+$2\alpha\eta<1-\gamma$ of Section~\ref{sec:small} at six values of $\alpha$. It needs only the Python~3 standard library.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed Theorems~\ref{thm:main},
+\ref{thm:lsv} and~\ref{thm:H1} and the claims of Remark~\ref{prop:scale} with their proofs, and checked ingredients of
+the proofs numerically; further AI agents (Codex and Claude) audited these arguments against the sources. In December 2026 Claude Opus~5.5 agents
+(Anthropic), working in Claude Code, re-derived the arguments against the sources, wrote the proofs out in full and
+wrote the paper. The question is due to Bordenave and Chafa\"i~\cite[p.~39]{BC}, and so is the reduction of the almost
+sure statement to a least singular value bound~\cite[Section~6.6]{BC}. The heavy-tailed model, the limiting measures
+$\nu_{\alpha,z}$ and $\mu_\alpha$, the convergence of the singular value distributions and the almost sure theorem
+under a bounded density are due to Bordenave, Caputo and Chafa\"i~\cite{BCC} and to Bordenave and
+Chafa\"i~\cite{BC}. The inverse Littlewood--Offord theorem, the idea of Fourier domination and the scheme of poor and
+rich vectors are due to Tao and Vu~\cite{TV}. Talagrand's inequality is used in the form of~\cite[p.~23, footnote~17]{BC}. Remark~\ref{prop:scale} is a direct
+consequence of~\cite[Theorem~1.2]{BCC}.
+Theorems~\ref{thm:main}, \ref{thm:lsv} and~\ref{thm:H1} are, as far as we know, new. The author chose the line of
+problems and directed the work, and is responsible for every mathematical claim in the paper, for any remaining error,
+and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.27\linewidth}p{0.65\linewidth}}
+\toprule
+$\xi$, $X_n=(X_{ij})$ & entry variable; $n\times n$ matrix of independent copies of $\xi$\\
+$\alpha$ & tail index, $0<\alpha<2$\\
+$\lambda_k(A)$, $s_k(A)$, $\|A\|$ & eigenvalues, singular values (decreasing), operator norm $s_1(A)$\\
+$\mu_A$, $\nu_A$ & eigenvalue and singular value distributions of $A$\\
+$\mu_\alpha$, $\nu_{\alpha,z}$ & limit of eigenvalue distributions; limit of $\nu_{a_n^{-1}X_n-zI}$\\
+$U_\mu$, $\mathcal P(\mathbb C)$ & logarithmic potential; measures integrating $\log|\cdot|$ near infinity\\
+$\nu_z$, $\mathcal L(z)$ & limit in probability of $\nu_{A_n-zI}$; $-\int\log s\,d\nu_z(s)$, the limit of $U_{\mu_{A_n}}(z)$ (Proposition~\ref{prop:common})\\
+(H1), (H2), (H3) & hypotheses of~\cite{BCC}: regular variation with angular limit, tail constant, bounded density\\
+$G(t)$, $p(t)$ & $\Pp(|\xi|\ge t)$, $\Pp(|\xi|>t)$\\
+$L$, $\theta$ & slowly varying factor and angular limit in (H1)\\
+$\delta_\alpha$, $y_0$, $c_*$, $C_*$, $\Theta$ & $\frac14\min(\alpha,2-\alpha)$ and the constants of Lemma~\ref{lem:RV}(b); $\sup_n\mathbb E\|R_1\|^{4\varsigma}$ (Lemma~\ref{lem:moment})\\
+$a_n$, $a_n^*$ & a sequence with $np(a_n)\to1$; the sequence $\inf\{a:nG(a)\le1\}$ of~\cite{BCC}\\
+$\varsigma$, $R_i$, $Z_n$ & $\alpha/8$; rows of $a_n^{-1}X_n$; $\frac1n\sum_i\|R_i\|^\varsigma$ (Lemma~\ref{lem:moment})\\
+$\|x\|$, $\|x\|_\infty$, $\operatorname{dist}$ & Euclidean norm, maximum norm, distance to a subspace\\
+$R_{-i}$ & span of the rows other than $R_i$\\
+$\|f\|_{TV}$ & total variation of $f$\\
+$\zeta_j$, $M_F$ & bounded variables and median of $F$ in Lemma~\ref{lem:talagrand}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{p{0.27\linewidth}p{0.65\linewidth}}
+\toprule
+$W_x(v)$, $Q_x(v,r)$ & $\sum_jv_jx_j$ with independent copies of $x$; its concentration function at radius $r$\\
+$\langle t,w\rangle$, $\varphi_x$ & $\operatorname{Re}(\bar tw)$; characteristic function of $x$\\
+$a$, $b$, $\rho_\xi$, $m_\xi$ & two support points of $\xi$, $|a-b|/3$, the smaller mass of the two disks\\
+$T$, $q$, $Y$, $Y'$, $I$, $Z$ & truncation level, $\Pp(|\xi|\le T)$, truncated law and a copy, Bernoulli$(q^2/2)$, $I(Y-Y')$\\
+$C_0$, $C_1$ & Gaussian square sum, comparison constant $e^{1/2}C_0$ (Lemma~\ref{lem:fourier})\\
+$\kappa$, $\vartheta$ & controlled-moment constant and phase for $Z$ (\cite[Lemma~2.4]{TV})\\
+$s_0$, $d$, $h$ & moment order, norm exponent of $M$, target exponent (Theorem~\ref{thm:lsv})\\
+$u_0$, $D$, $J$, $K_1$, $B$ & exponents in the proof of Theorem~\ref{thm:lsv}\\
+$H$, $H_i$, $H_{-i}$ & $X_n+M$, its rows, the rows other than $i$\\
+$\tau$, $r_j$ & $n^{-B}$, the radii $n^{j(D+2)}4\sqrt n\,\tau$\\
+$E_{\rm poor}$, $E_{\rm rich}$, $F_i$ & events in the proof of Theorem~\ref{thm:lsv}\\
+$\Omega_{j,k}$, $\mathcal U_{j,k}$, $p_k$ & classes of rich vectors, their nets, $n^{-k/16}$\\
+$f_n$, $\ell_n$, $b$ & clipped logarithm, its expected integral, the exponent (Lemma~\ref{lem:fixedz})\\
+$f_\Gamma$, $\Gamma$ & logarithm truncated at level $\Gamma$ (Lemma~\ref{lem:UIlog})\\
+$K$, $\gamma$, $\eta$ & $4/\alpha$, $1/64$, $1/(8\alpha)$ (Section~\ref{sec:small})\\
+$R$, $v$, $W$, $m$ & shifted row, shift, subspace, codimension (Section~\ref{sec:small})\\
+$\rho_0$, $m_0$, $c'$, $t_*$ & constants of Lemma~\ref{lem:disttail}\\
+$S$, $k_0$, $\mathcal I$, $\pi$, $\mathbf Y$, $Y_t$, $P$, $F$, $\sigma_t^2$ & objects in the proof of Lemma~\ref{lem:disttail}\\
+$c_2,c_3,c_4,c_5,C_5$, $M_0$, $\Lambda$ & constants in Lemmas~\ref{lem:disttail} and~\ref{lem:capped}\\
+$\mathsf u$, $c_0$, $t_j$, $j_*$ & $m/n$, level constant, levels $c_0a_n\mathsf u^K2^{-j}$, last level\\
+$B_0$, $\mathcal G$, $k$, $H_{(k)}$, $\Delta_j$ & exponent, event $\{s_n(H)\ge n^{-B_0}\}$, number of rows kept, the $k\times n$ matrix of the first $k$ rows of $H$, row distances (Section~\ref{sec:small})\\
+$\varrho$ & splitting fraction in the proof of Lemma~\ref{lem:UIzero}\\
+$u_1$ & norm exponent in the proof of Proposition~\ref{prop:common}\\
+$Y=\varepsilon U^{-1/\alpha}$ & the variable of Remark~\ref{prop:scale}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BC} C.~Bordenave and D.~Chafa\"i, \emph{Around the circular law}, Probability Surveys \textbf{9} (2012),
+1--89, \arxiv{1109.3343}.
+\bibitem{BCC} C.~Bordenave, P.~Caputo and D.~Chafa\"i, \emph{Spectrum of non-Hermitian heavy tailed random matrices},
+Communications in Mathematical Physics \textbf{307} (2011), 513--560, \arxiv{1006.1713}.
+\bibitem{CO} A.~Campbell and S.~O'Rourke, \emph{Spectrum of heavy-tailed elliptic random matrices},
+\arxiv{2010.01261}.
+\bibitem{HL} J.~Heiny and M.~Louvaris, \emph{Spectrum of non-Hermitian self-normalized random matrices with heavy
+tails}, \arxiv{2611.17064}.
+\bibitem{Liv} G.~V.~Livshyts, \emph{The smallest singular value of heavy-tailed not necessarily i.i.d.\ random matrices
+via random rounding}, \arxiv{1811.07038}.
+\bibitem{TV} T.~Tao and V.~Vu, \emph{Random matrices: the circular law}, Commun. Contemp. Math. \textbf{10} (2008),
+no.~2, 261--307, \arxiv{0708.2895}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
