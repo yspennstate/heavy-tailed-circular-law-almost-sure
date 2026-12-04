@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24833542
+
 Let X_n be an n x n matrix with independent entries distributed as a complex random variable xi with
 t^alpha P(|xi| >= t) -> 1, 0 < alpha < 2, and an angular limit. Bordenave and Chafai stated, following Bordenave,
 Caputo and Chafai, that the eigenvalue distribution of n^(-1/alpha) X_n converges in probability to a measure mu_alpha,
