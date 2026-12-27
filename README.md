@@ -1,5 +1,7 @@
 # Almost sure convergence of the eigenvalue distribution of heavy-tailed random matrices without a density assumption
 
+[Paper (PDF)](main.pdf)
+
 Yitzchak Shmalo, December 2026.
 
 DOI: https://doi.org/10.5281/zenodo.24833542
